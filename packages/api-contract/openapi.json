@@ -1,0 +1,293 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/v1/consent/purposes": {
+      "get": {
+        "operationId": "ConsentController_listPurposes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurposeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Propósitos de consentimiento con su versión de texto vigente",
+        "tags": [
+          "Consentimiento"
+        ]
+      }
+    },
+    "/v1/me/consents": {
+      "get": {
+        "operationId": "ConsentController_myConsents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurposeStateDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Estado de mis consentimientos",
+        "tags": [
+          "Consentimiento"
+        ]
+      }
+    },
+    "/v1/me/consents/{purpose}": {
+      "put": {
+        "operationId": "ConsentController_grant",
+        "parameters": [
+          {
+            "name": "purpose",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantConsentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurposeStateDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Aceptar un propósito en la versión de texto vigente",
+        "tags": [
+          "Consentimiento"
+        ]
+      },
+      "delete": {
+        "operationId": "ConsentController_revoke",
+        "parameters": [
+          {
+            "name": "purpose",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurposeStateDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revocar un propósito con efecto inmediato",
+        "tags": [
+          "Consentimiento"
+        ]
+      }
+    },
+    "/v1/admin/audit/verify": {
+      "get": {
+        "operationId": "AuditController_verify",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verifica que la cadena de auditoría no haya sido alterada",
+        "tags": [
+          "Auditoría"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Salud del servicio"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "API Hércules",
+    "description": "Identidad seudónima, consentimiento y auditoría.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "PurposeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "cuenta",
+              "salud",
+              "evaluacion_corporal",
+              "supervision_profesional",
+              "guardar_fotos",
+              "investigacion"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "textVersion": {
+            "type": "string",
+            "example": "2026-12-v1"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "description",
+          "required",
+          "textVersion"
+        ]
+      },
+      "PurposeStateDto": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "cuenta",
+              "salud",
+              "evaluacion_corporal",
+              "supervision_profesional",
+              "guardar_fotos",
+              "investigacion"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "granted",
+              "outdated",
+              "revoked",
+              "pending"
+            ]
+          },
+          "textVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "purpose",
+          "status",
+          "textVersion",
+          "updatedAt"
+        ]
+      },
+      "GrantConsentDto": {
+        "type": "object",
+        "properties": {
+          "textVersion": {
+            "type": "string",
+            "example": "2026-12-v1",
+            "description": "Versión del texto que la persona vio y aceptó"
+          }
+        },
+        "required": [
+          "textVersion"
+        ]
+      }
+    }
+  }
+}

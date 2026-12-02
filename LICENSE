@@ -1,21 +1,42 @@
-MIT License
+Licencia propietaria de Hércules
+Copyright (c) 2026 Isaiah (IsVeloz). Todos los derechos reservados.
 
-Copyright (c) 2026 Isaiah
+Este repositorio es público para que su código pueda ser leído y evaluado.
+Que sea público no lo convierte en software libre ni de código abierto.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Lo que está permitido
+   a) Ver y leer el código en GitHub.
+   b) Hacer un fork dentro de GitHub, solo en la medida en que lo exigen los
+      Términos de Servicio de GitHub, y sin ejercer ningún otro derecho sobre él.
+   c) Proponer cambios mediante issues o pull requests. Quien envía una
+      contribución cede al titular, de forma gratuita y perpetua, el derecho a
+      usarla, modificarla y distribuirla como parte de Hércules.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Lo que no está permitido sin autorización previa y por escrito del titular
+   a) Usar, ejecutar o desplegar este software, total o parcialmente, con
+      fines comerciales o no comerciales.
+   b) Copiar, modificar, adaptar o crear obras derivadas.
+   c) Distribuir, sublicenciar, vender, alquilar u ofrecer el software como
+      servicio.
+   d) Usar el nombre «Hércules», el logotipo, la paleta de colores u otros
+      elementos de marca del proyecto.
+   e) Usar el código o la documentación para entrenar o evaluar modelos de
+      inteligencia artificial.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Componentes de terceros
+   Las dependencias declaradas en los manifiestos (package.json, pubspec.yaml)
+   y los recursos de terceros que se incorporen se rigen por sus propias
+   licencias. Esta licencia no las modifica.
+
+4. Sin garantía
+   El software se entrega «tal cual», sin garantía de ningún tipo. Hércules es
+   un prototipo: no es un dispositivo médico ni reemplaza la evaluación de un
+   profesional de la salud. El titular no responde por daños derivados de su
+   uso, en la medida que lo permita la ley.
+
+5. Ley aplicable
+   Esta licencia se rige por las leyes de la República de Chile, incluida la
+   Ley N.º 17.336 sobre Propiedad Intelectual.
+
+Para solicitar permisos, abre un issue en el repositorio indicando el uso que
+necesitas.

@@ -1,0 +1,23 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.log
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins*
+pubspec.lock
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
