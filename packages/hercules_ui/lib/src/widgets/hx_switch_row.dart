@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 import 'hx_badge.dart';
@@ -29,7 +29,8 @@ class HxSwitchRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Text(title, style: HxText.body.copyWith(fontWeight: FontWeight.w600)),
-        if (description != null) Text(description!, style: HxText.small.copyWith(fontSize: 12.5)),
+        if (description != null)
+          Text(description!, style: HxText.small.copyWith(fontSize: 12.5)),
       ],
     );
     return DecoratedBox(
@@ -54,11 +55,16 @@ class HxSwitchRow extends StatelessWidget {
                   child: Switch(
                     value: value,
                     onChanged: onChanged,
-                    thumbColor: const WidgetStatePropertyAll<Color>(Colors.white),
+                    thumbColor:
+                        const WidgetStatePropertyAll<Color>(Colors.white),
                     trackColor: WidgetStateProperty.resolveWith<Color>(
-                      (Set<WidgetState> states) => states.contains(WidgetState.selected) ? HxColors.patina : HxColors.borde,
+                      (Set<WidgetState> states) =>
+                          states.contains(WidgetState.selected)
+                              ? HxColors.patina
+                              : HxColors.borde,
                     ),
-                    trackOutlineColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
+                    trackOutlineColor:
+                        const WidgetStatePropertyAll<Color>(Colors.transparent),
                   ),
                 ),
             ],

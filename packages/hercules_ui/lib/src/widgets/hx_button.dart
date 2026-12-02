@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 
@@ -41,7 +41,8 @@ class HxButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double height = large ? 52 : hxMinTouch;
-    final TextStyle text = HxText.body.copyWith(fontSize: large ? 16 : 15, fontWeight: FontWeight.w600);
+    final TextStyle text = HxText.body
+        .copyWith(fontSize: large ? 16 : 15, fontWeight: FontWeight.w600);
     final ButtonStyle base = switch (variant) {
       HxButtonVariant.primary => FilledButton.styleFrom(
           backgroundColor: HxColors.bronce,
@@ -58,26 +59,38 @@ class HxButton extends StatelessWidget {
           foregroundColor: HxColors.bronce,
           side: const BorderSide(color: HxColors.borde),
         ),
-      HxButtonVariant.ghost => TextButton.styleFrom(foregroundColor: HxColors.patina),
+      HxButtonVariant.ghost =>
+        TextButton.styleFrom(foregroundColor: HxColors.patina),
     };
     final ButtonStyle style = base.copyWith(
-      minimumSize: WidgetStatePropertyAll<Size>(Size(fullWidth ? double.infinity : hxMinTouch, height)),
-      shape: const WidgetStatePropertyAll<OutlinedBorder>(RoundedRectangleBorder(borderRadius: HxRadius.mdAll)),
+      minimumSize: WidgetStatePropertyAll<Size>(
+          Size(fullWidth ? double.infinity : hxMinTouch, height)),
+      shape: const WidgetStatePropertyAll<OutlinedBorder>(
+          RoundedRectangleBorder(borderRadius: HxRadius.mdAll)),
       textStyle: WidgetStatePropertyAll<TextStyle>(text),
-      padding: WidgetStatePropertyAll<EdgeInsets>(EdgeInsets.symmetric(horizontal: large ? 22 : 18)),
+      padding: WidgetStatePropertyAll<EdgeInsets>(
+          EdgeInsets.symmetric(horizontal: large ? 22 : 18)),
     );
 
     final Widget child = icon == null
         ? Text(label)
         : Row(
             mainAxisSize: MainAxisSize.min,
-            children: <Widget>[Icon(icon, size: 20), const SizedBox(width: HxSpace.s2), Text(label)],
+            children: <Widget>[
+              Icon(icon, size: 20),
+              const SizedBox(width: HxSpace.s2),
+              Text(label)
+            ],
           );
 
     return switch (variant) {
-      HxButtonVariant.primary || HxButtonVariant.brand => FilledButton(onPressed: onPressed, style: style, child: child),
-      HxButtonVariant.secondary => OutlinedButton(onPressed: onPressed, style: style, child: child),
-      HxButtonVariant.ghost => TextButton(onPressed: onPressed, style: style, child: child),
+      HxButtonVariant.primary ||
+      HxButtonVariant.brand =>
+        FilledButton(onPressed: onPressed, style: style, child: child),
+      HxButtonVariant.secondary =>
+        OutlinedButton(onPressed: onPressed, style: style, child: child),
+      HxButtonVariant.ghost =>
+        TextButton(onPressed: onPressed, style: style, child: child),
     };
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
@@ -21,7 +21,8 @@ ThemeData hxTheme() {
     outline: HxColors.borde,
     outlineVariant: HxColors.piedra,
   );
-  final ThemeData base = ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: HxText.family);
+  final ThemeData base = ThemeData(
+      useMaterial3: true, colorScheme: scheme, fontFamily: HxText.family);
   return base.copyWith(
     scaffoldBackgroundColor: HxColors.marmol,
     textTheme: base.textTheme.copyWith(
