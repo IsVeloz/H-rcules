@@ -24,23 +24,10 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Versión fija para que el CI sea reproducible; Dependabot no la actualiza, súbela a mano.
+          flutter-version: 3.50.1
           cache: true
-      - run: flutter pub get
-      - name: Migrar a material_ui y formatear
-        run: |
-          flutter pub add material_ui
-          grep -rl "package:flutter/material.dart" lib test example | xargs sed -i "s#package:flutter/material.dart#package:material_ui/material_ui.dart#"
-          (cd example && flutter pub get >/dev/null)
-          dart format lib test example
+      - run: flutter pub get && (cd example && flutter pub get)
+      - run: dart format --output=none --set-exit-if-changed lib test example
       - run: flutter analyze
-        continue-on-error: true
       - run: flutter test
-        continue-on-error: true
-      - name: Mostrar el parche
-        if: always()
-        run: |
-          echo "=====INICIO-PARCHE====="
-          git diff -- . | base64 -w0
-          echo
-          echo "=====FIN-PARCHE====="
-          flutter --version

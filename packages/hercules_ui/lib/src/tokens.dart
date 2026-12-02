@@ -69,12 +69,54 @@ const double hxMinTouch = 44;
 abstract final class HxText {
   static const String family = 'Inter';
 
-  static const TextStyle wordmark = TextStyle(fontFamily: family, fontSize: 40, height: 1.1, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: HxColors.bronce);
-  static const TextStyle display = TextStyle(fontFamily: family, fontSize: 56, height: 60 / 56, fontWeight: FontWeight.w800, letterSpacing: -1.1, color: HxColors.bronce);
-  static const TextStyle h1 = TextStyle(fontFamily: family, fontSize: 28, height: 32 / 28, fontWeight: FontWeight.w700, color: HxColors.bronce);
-  static const TextStyle h2 = TextStyle(fontFamily: family, fontSize: 20, height: 26 / 20, fontWeight: FontWeight.w600, color: HxColors.bronce);
-  static const TextStyle cifra = TextStyle(fontFamily: family, fontSize: 48, height: 52 / 48, fontWeight: FontWeight.w700, color: HxColors.bronce);
-  static const TextStyle body = TextStyle(fontFamily: family, fontSize: 15, height: 22 / 15, fontWeight: FontWeight.w400, color: HxColors.bronce);
-  static const TextStyle small = TextStyle(fontFamily: family, fontSize: 13, height: 18 / 13, fontWeight: FontWeight.w400, color: HxColors.bronceSuave);
-  static const TextStyle label = TextStyle(fontFamily: family, fontSize: 12, height: 16 / 12, fontWeight: FontWeight.w500, color: HxColors.bronceSuave);
+  static const TextStyle wordmark = TextStyle(
+      fontFamily: family,
+      fontSize: 40,
+      height: 1.1,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -0.8,
+      color: HxColors.bronce);
+  static const TextStyle display = TextStyle(
+      fontFamily: family,
+      fontSize: 56,
+      height: 60 / 56,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.1,
+      color: HxColors.bronce);
+  static const TextStyle h1 = TextStyle(
+      fontFamily: family,
+      fontSize: 28,
+      height: 32 / 28,
+      fontWeight: FontWeight.w700,
+      color: HxColors.bronce);
+  static const TextStyle h2 = TextStyle(
+      fontFamily: family,
+      fontSize: 20,
+      height: 26 / 20,
+      fontWeight: FontWeight.w600,
+      color: HxColors.bronce);
+  static const TextStyle cifra = TextStyle(
+      fontFamily: family,
+      fontSize: 48,
+      height: 52 / 48,
+      fontWeight: FontWeight.w700,
+      color: HxColors.bronce);
+  static const TextStyle body = TextStyle(
+      fontFamily: family,
+      fontSize: 15,
+      height: 22 / 15,
+      fontWeight: FontWeight.w400,
+      color: HxColors.bronce);
+  static const TextStyle small = TextStyle(
+      fontFamily: family,
+      fontSize: 13,
+      height: 18 / 13,
+      fontWeight: FontWeight.w400,
+      color: HxColors.bronceSuave);
+  static const TextStyle label = TextStyle(
+      fontFamily: family,
+      fontSize: 12,
+      height: 16 / 12,
+      fontWeight: FontWeight.w500,
+      color: HxColors.bronceSuave);
 }

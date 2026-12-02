@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 
@@ -7,7 +7,11 @@ enum HxYesNo { si, no }
 
 /// Pregunta de sí o no del cuestionario PAR-Q. Un «sí» debe abrir un caso clínico.
 class HxYesNoQuestion extends StatelessWidget {
-  const HxYesNoQuestion({super.key, required this.question, required this.value, required this.onChanged});
+  const HxYesNoQuestion(
+      {super.key,
+      required this.question,
+      required this.value,
+      required this.onChanged});
 
   final String question;
   final HxYesNo? value;
@@ -29,9 +33,13 @@ class HxYesNoQuestion extends StatelessWidget {
               minimumSize: const Size.fromHeight(hxMinTouch),
               backgroundColor: on ? HxColors.patinaTinte : Colors.white,
               foregroundColor: on ? HxColors.patinaOscura : HxColors.bronce,
-              side: BorderSide(color: on ? HxColors.patina : HxColors.borde, width: on ? 2 : 1),
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
-              textStyle: HxText.body.copyWith(fontWeight: on ? FontWeight.w600 : FontWeight.w500),
+              side: BorderSide(
+                  color: on ? HxColors.patina : HxColors.borde,
+                  width: on ? 2 : 1),
+              shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(10))),
+              textStyle: HxText.body
+                  .copyWith(fontWeight: on ? FontWeight.w600 : FontWeight.w500),
             ),
             child: Text(text),
           ),
@@ -46,12 +54,14 @@ class HxYesNoQuestion extends StatelessWidget {
         borderRadius: HxRadius.mdAll,
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HxSpace.s3, vertical: 10),
+        padding:
+            const EdgeInsets.symmetric(horizontal: HxSpace.s3, vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(question, style: HxText.body.copyWith(fontSize: 14, height: 1.4)),
+            Text(question,
+                style: HxText.body.copyWith(fontSize: 14, height: 1.4)),
             const SizedBox(height: HxSpace.s2),
             Row(
               children: <Widget>[

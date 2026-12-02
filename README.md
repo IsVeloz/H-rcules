@@ -56,7 +56,7 @@ hercules/
 
 | Capa | Tecnología |
 |---|---|
-| App móvil | Flutter 3.27+, evaluación de pose en el dispositivo |
+| App móvil | Flutter 3.50+ con `material_ui`, evaluación de pose en el dispositivo |
 | Portal | React + TypeScript |
 | Backend | NestJS 11, TypeScript estricto, Kysely |
 | Datos | PostgreSQL 16 (esquemas `identity`, `health`, `audit`) |
@@ -66,7 +66,7 @@ hercules/
 
 ## Inicio rápido
 
-Requisitos: Node.js 22.12+, Docker 24+ con Compose v2, y Flutter 3.27+ solo para el móvil.
+Requisitos: Node.js 22.12+, Docker 24+ con Compose v2, y Flutter 3.50+ solo para el móvil.
 
 ```sh
 cp infra/docker/.env.example infra/docker/.env   # y cambia las claves

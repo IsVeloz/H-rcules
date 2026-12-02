@@ -1,10 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 
 /// Barra de avance hacia una meta o en un cuestionario.
 class HxProgressBar extends StatelessWidget {
-  const HxProgressBar({super.key, required this.value, this.max = 100, this.label, this.dark = false})
+  const HxProgressBar(
+      {super.key,
+      required this.value,
+      this.max = 100,
+      this.label,
+      this.dark = false})
       : assert(max > 0, 'max debe ser positivo');
 
   final double value;
@@ -28,13 +33,18 @@ class HxProgressBar extends StatelessWidget {
               value: fraction,
               minHeight: 8,
               backgroundColor: dark ? const Color(0xFF2C3330) : HxColors.piedra,
-              valueColor: AlwaysStoppedAnimation<Color>(dark ? HxColors.patinaClara : HxColors.patina),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                  dark ? HxColors.patinaClara : HxColors.patina),
             ),
           ),
           if (label != null) ...<Widget>[
             const SizedBox(height: 6),
             ExcludeSemantics(
-              child: Text(label!, style: HxText.small.copyWith(color: dark ? const Color(0xFFBDC4C0) : HxColors.bronceSuave)),
+              child: Text(label!,
+                  style: HxText.small.copyWith(
+                      color: dark
+                          ? const Color(0xFFBDC4C0)
+                          : HxColors.bronceSuave)),
             ),
           ],
         ],
