@@ -1,0 +1,26 @@
+/* Hércules — generated from tokens.json */
+:root {
+  --marmol: #F4EFE6;
+  --marmol-claro: #FBF8F2;
+  --piedra: #E2D9CA;
+  --arenisca: #C9B79C;
+  --bronce: #1C211F;
+  --bronce-suave: #4E5551;
+  --patina: #2E6B5E;
+  --patina-oscura: #1F4D43;
+  --patina-tinte: #E1EDE7;
+  --patina-clara: #8FD3BE;
+  --oro-bronce: #B07A3A;
+  --oro-bronce-texto: #8A5A22;
+  --ambar-tinte: #F6E9D3;
+  --error: #A3261B;
+  --error-tinte: #F8E3E0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --font-sans: "Inter", system-ui, sans-serif;
+}

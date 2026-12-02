@@ -26,7 +26,8 @@ Que sea público no lo convierte en software libre ni de código abierto.
 3. Componentes de terceros
    Las dependencias declaradas en los manifiestos (package.json, pubspec.yaml)
    y los recursos de terceros que se incorporen se rigen por sus propias
-   licencias. Esta licencia no las modifica.
+   licencias. Esta licencia no las modifica. El detalle está en
+   THIRD_PARTY_NOTICES.md.
 
 4. Sin garantía
    El software se entrega «tal cual», sin garantía de ningún tipo. Hércules es

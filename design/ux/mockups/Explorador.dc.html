@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Explorador muscular 3D</title>
+<script src="./support.js"></script>
+<script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/hercules-anatomia.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E6B5E}a:hover{color:#1F4D43}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<main style="width:390px;height:844px;box-sizing:border-box;padding:16px 20px 20px;background:#F4EFE6;font-family:Inter,system-ui,sans-serif;color:#1C211F;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px">
+<a href="Plan.dc.html" aria-label="Volver" style="width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center;color:#1C211F">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+<div>
+<h1 style="margin:0;font-size:22px;font-weight:700;line-height:1.15">Conoce tus músculos</h1>
+<p style="margin:2px 0 0;font-size:13px;color:#4E5551">Elige una prueba y un ejercicio</p>
+</div>
+</div>
+<div role="group" aria-label="Programa" style="display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+<sc-for list="{{programs}}" as="p" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="flex:none;height:44px;padding:0 14px;border-radius:12px;border:1px solid {{p.border}};background:{{p.bg}};color:{{p.fg}};text-align:left;display:flex;flex-direction:column;justify-content:center">
+<span style="font-size:14px;font-weight:600;line-height:1.1">{{p.label}}</span>
+<span style="font-size:11.5px;line-height:1.2;opacity:0.85">{{p.sub}}</span>
+</button>
+</sc-for>
+</div>
+<section aria-label="Modelo 3D del cuerpo" style="position:relative;border-radius:16px;overflow:hidden;background:#1C211F;height:300px;flex:none">
+<canvas ref="{{setCanvas}}" role="img" aria-label="{{canvasLabel}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onUp}}" style="display:block;width:350px;height:300px;touch-action:none;cursor:grab"></canvas>
+<sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#C9CFCB">Cargando modelo anatómico…</div></sc-if>
+<div style="position:absolute;left:12px;top:12px;font-size:12px;color:#C9CFCB">Arrastra para girar</div>
+<div style="position:absolute;right:8px;top:8px;display:flex;gap:4px">
+<button type="button" onClick="{{showFront}}" style="height:32px;padding:0 10px;border-radius:8px;border:0;background:rgba(244,239,230,0.14);color:#F4EFE6;font-size:12.5px">Frente</button>
+<button type="button" onClick="{{showBack}}" style="height:32px;padding:0 10px;border-radius:8px;border:0;background:rgba(244,239,230,0.14);color:#F4EFE6;font-size:12.5px">Espalda</button>
+<button type="button" aria-pressed="{{autoPressed}}" onClick="{{toggleAuto}}" style="height:32px;padding:0 10px;border-radius:8px;border:0;background:rgba(244,239,230,0.14);color:#F4EFE6;font-size:12.5px">{{autoLabel}}</button>
+</div>
+<div style="position:absolute;left:12px;bottom:10px;display:flex;gap:12px;font-size:12px;color:#E8ECE9">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#8FD3BE"></span>Principal</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#D19A55"></span>Secundario</span>
+</div>
+</section>
+<div role="group" aria-label="Ejercicio" style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{exercises}}" as="e" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{e.pressed}}" onClick="{{e.pick}}" style="height:36px;padding:0 12px;border-radius:999px;border:1px solid {{e.border}};background:{{e.bg}};color:{{e.fg}};font-size:13px;font-weight:500">{{e.name}}</button>
+</sc-for>
+</div>
+<div style="background:#FBF8F2;border:1px solid #E2D9CA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:15px;font-weight:600">{{exName}}</div>
+<div style="display:flex;gap:8px;align-items:baseline"><span style="flex:none;width:84px;font-size:12px;font-weight:600;color:#1F4D43">Principales</span><span style="font-size:13.5px;line-height:1.4">{{primaryText}}</span></div>
+<div style="display:flex;gap:8px;align-items:baseline"><span style="flex:none;width:84px;font-size:12px;font-weight:600;color:#8A5A22">Secundarios</span><span style="font-size:13.5px;line-height:1.4">{{secondaryText}}</span></div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:12px;color:#4E5551;line-height:1.4">{{note}}</p></sc-if>
+<p style="margin:0;font-size:11.5px;color:#4E5551;line-height:1.4">Anatomía: BodyParts3D, © DBCLS, CC BY 4.0</p>
+</div>
+<a href="Plan.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:#1C211F;color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:none">Agregar a mi plan</a>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var HX_NAMES = {
+  pectoral: 'Pectorales', deltoides: 'Deltoides', biceps: 'Bíceps', triceps: 'Tríceps', antebrazos: 'Antebrazos',
+  trapecio: 'Trapecio', dorsales: 'Dorsal ancho', abdominales: 'Recto abdominal', oblicuos: 'Oblicuos',
+  lumbares: 'Lumbares', gluteos: 'Glúteos', cuadriceps: 'Cuádriceps', isquios: 'Isquiotibiales', gemelos: 'Gemelos'
+};
+var HX_PROGRAMS = [
+  { id: 'carabineros', label: 'Carabineros', sub: 'Prueba de admisión', note: '', exercises: [
+    { id: 'abdominales', name: 'Abdominales', p: ['abdominales', 'oblicuos'], s: ['cuadriceps'] },
+    { id: 'flexo', name: 'Flexo-extensiones', p: ['pectoral', 'triceps'], s: ['deltoides', 'abdominales'] },
+    { id: 'trote', name: '2.400 m', p: ['cuadriceps', 'isquios', 'gemelos'], s: ['gluteos'] },
+    { id: 'agilidad', name: 'Test de agilidad', p: ['cuadriceps', 'gluteos', 'gemelos'], s: ['oblicuos'] } ] },
+  { id: 'pdi', label: 'PDI', sub: 'Prueba de admisión', note: '', exercises: [
+    { id: 'burpees', name: 'Burpees', p: ['pectoral', 'cuadriceps', 'gluteos'], s: ['triceps', 'deltoides', 'abdominales'] },
+    { id: 'barras', name: 'Barras', p: ['dorsales', 'biceps'], s: ['trapecio', 'antebrazos'] },
+    { id: 'naveta', name: 'Test de Naveta', p: ['cuadriceps', 'gemelos', 'gluteos'], s: ['isquios'] },
+    { id: 'circuito', name: 'Circuito de agilidad', p: ['cuadriceps', 'gluteos'], s: ['gemelos', 'oblicuos'] } ] },
+  { id: 'ffaa', label: 'FF.AA.', sub: 'Referencia AFT', note: 'Basado en el Army Fitness Test de EE.UU.; se ajustará a la prueba de cada institución chilena.', exercises: [
+    { id: 'pesomuerto', name: 'Peso muerto', p: ['gluteos', 'isquios', 'lumbares'], s: ['cuadriceps', 'trapecio', 'antebrazos'] },
+    { id: 'hrp', name: 'Flexiones con despegue', p: ['pectoral', 'triceps'], s: ['deltoides', 'abdominales'] },
+    { id: 'sdc', name: 'Sprint, arrastre y carga', p: ['cuadriceps', 'gluteos'], s: ['antebrazos', 'trapecio', 'gemelos'] },
+    { id: 'plancha', name: 'Plancha', p: ['abdominales', 'oblicuos'], s: ['deltoides', 'gluteos', 'lumbares'] },
+    { id: 'carrera', name: '3,2 km', p: ['cuadriceps', 'isquios', 'gemelos'], s: ['gluteos'] } ] },
+  { id: 'gimnasio', label: 'Gimnasio', sub: 'Acondicionamiento', note: '', exercises: [
+    { id: 'sentadilla', name: 'Sentadilla', p: ['cuadriceps', 'gluteos'], s: ['isquios', 'lumbares'] },
+    { id: 'banca', name: 'Press de banca', p: ['pectoral', 'triceps'], s: ['deltoides'] },
+    { id: 'remo', name: 'Remo con barra', p: ['dorsales', 'trapecio'], s: ['biceps', 'lumbares'] },
+    { id: 'militar', name: 'Press militar', p: ['deltoides', 'triceps'], s: ['trapecio', 'abdominales'] },
+    { id: 'rumano', name: 'Peso muerto rumano', p: ['isquios', 'gluteos'], s: ['lumbares', 'antebrazos'] } ] }
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { prog: 'carabineros', ex: 'flexo', auto: true, ready: false };
+    this.canvasEl = null;
+    this.rotY = 0.5;
+    this.drag = null;
+    this.muscles = {};
+    this.raf = 0;
+    this.setCanvas = (el) => { this.canvasEl = el; if (el) { this.tryInit(); } };
+    this.onDown = (e) => { this.drag = { x: e.clientX, r: this.rotY }; if (e.currentTarget.setPointerCapture) { e.currentTarget.setPointerCapture(e.pointerId); } };
+    this.onMove = (e) => { if (this.drag) { this.rotY = this.drag.r + (e.clientX - this.drag.x) * 0.012; } };
+    this.onUp = () => { this.drag = null; };
+    this.showFront = () => { this.rotY = 0; this.setState({ auto: false }); };
+    this.showBack = () => { this.rotY = Math.PI; this.setState({ auto: false }); };
+    this.toggleAuto = () => { this.setState({ auto: !this.state.auto }); };
+  }
+
+  current() {
+    var prog = HX_PROGRAMS.find((p) => p.id === this.state.prog) || HX_PROGRAMS[0];
+    var ex = prog.exercises.find((e) => e.id === this.state.ex) || prog.exercises[0];
+    return { prog: prog, ex: ex };
+  }
+
+  componentDidMount() { this.tryInit(); }
+  componentDidUpdate() { this.applyHighlight(); }
+  componentWillUnmount() {
+    this.dead = true;
+    if (this.raf) { cancelAnimationFrame(this.raf); }
+    if (this.waitTimer) { clearTimeout(this.waitTimer); }
+    if (this.renderer) { this.renderer.dispose(); }
+  }
+
+  tryInit() {
+    if (this.renderer || this.dead) { return; }
+    if (!window.THREE || !window.HX_ANATOMY || !this.canvasEl) {
+      if (this.waitTimer) { clearTimeout(this.waitTimer); }
+      this.waitTimer = setTimeout(() => this.tryInit(), 120);
+      return;
+    }
+    this.initScene();
+  }
+
+  initScene() {
+    var T = window.THREE;
+    var A = window.HX_ANATOMY;
+    var renderer = new T.WebGLRenderer({ canvas: this.canvasEl, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(350, 300, false);
+    renderer.setClearColor(0x1C211F, 1);
+    renderer.outputEncoding = T.sRGBEncoding;
+    this.renderer = renderer;
+    var scene = new T.Scene();
+    var camera = new T.PerspectiveCamera(28, 350 / 300, 0.05, 20);
+    camera.position.set(0, 0.95, 4.1);
+    camera.lookAt(0, 0.9, 0);
+    scene.add(new T.HemisphereLight(0xF4EFE6, 0x2C3330, 0.8));
+    var key = new T.DirectionalLight(0xFFFFFF, 0.85);
+    key.position.set(1.2, 2.4, 2.6);
+    scene.add(key);
+    var fill = new T.DirectionalLight(0xFFFFFF, 0.35);
+    fill.position.set(-1.6, 1.2, -2.4);
+    scene.add(fill);
+    var rim = new T.DirectionalLight(0x8FD3BE, 0.35);
+    rim.position.set(0, 2.5, -3);
+    scene.add(rim);
+
+    var raw = atob(A.data);
+    var bytes = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) { bytes[i] = raw.charCodeAt(i); }
+    var buf = bytes.buffer;
+    var lo = A.meta.bboxMin, hi = A.meta.bboxMax;
+    var span = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]];
+
+    var pivot = new T.Group();
+    scene.add(pivot);
+    var body = new T.Group();
+    body.position.set(-(lo[0] + hi[0]) / 2, 0, -(lo[2] + hi[2]) / 2);
+    pivot.add(body);
+
+    var boneMat = new T.MeshStandardMaterial({ color: 0xE2D9CA, roughness: 0.75, metalness: 0.0 });
+    var self = this;
+    A.meta.groups.forEach(function (g) {
+      g.batches.forEach(function (b) {
+        var q = new Uint16Array(buf, b.p, b.vc * 3);
+        var pos = new Float32Array(b.vc * 3);
+        for (var j = 0; j < b.vc * 3; j += 3) {
+          pos[j] = lo[0] + q[j] / 65535 * span[0];
+          pos[j + 1] = lo[1] + q[j + 1] / 65535 * span[1];
+          pos[j + 2] = lo[2] + q[j + 2] / 65535 * span[2];
+        }
+        var geo = new T.BufferGeometry();
+        geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+        var ib = new T.InterleavedBuffer(new Int8Array(buf, b.n, b.vc * 4), 4);
+        geo.setAttribute('normal', new T.InterleavedBufferAttribute(ib, 3, 0, true));
+        geo.setIndex(new T.BufferAttribute(new Uint16Array(buf, b.i, b.ic), 1));
+        geo.computeBoundingSphere();
+        var mat = g.key === 'hueso' ? boneMat : new T.MeshStandardMaterial({ color: 0x9A6F66, roughness: 0.55, metalness: 0.05, emissive: 0x000000 });
+        var mesh = new T.Mesh(geo, mat);
+        body.add(mesh);
+        if (g.key !== 'hueso' && g.key !== 'otros') {
+          (self.muscles[g.key] = self.muscles[g.key] || []).push(mesh);
+        } else if (g.key === 'otros') {
+          (self.others = self.others || []).push(mesh);
+        }
+      });
+    });
+
+    this.scene = scene;
+    this.camera = camera;
+    this.body = pivot;
+    this.applyHighlight();
+    this.setState({ ready: true });
+
+    var start = performance.now();
+    var loop = () => {
+      if (this.dead) { return; }
+      var t = (performance.now() - start) / 1000;
+      if (this.state.auto && !this.drag) { this.rotY += 0.005; }
+      pivot.rotation.y = this.rotY;
+      var pulse = 0.45 + 0.35 * Math.sin(t * 3.2);
+      (this.primaryMeshes || []).forEach((m) => { m.material.emissiveIntensity = pulse; });
+      renderer.render(scene, camera);
+      this.raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  applyHighlight() {
+    if (!this.renderer) { return; }
+    var cur = this.current().ex;
+    var primary = [];
+    (this.others || []).forEach((m) => { m.material.color.setHex(0x9A6F66); m.material.transparent = false; });
+    Object.keys(this.muscles).forEach((key) => {
+      this.muscles[key].forEach((m) => {
+        if (cur.p.indexOf(key) >= 0) {
+          m.material.color.setHex(0x8FD3BE);
+          m.material.emissive.setHex(0x2E6B5E);
+          m.material.emissiveIntensity = 0.6;
+          primary.push(m);
+        } else if (cur.s.indexOf(key) >= 0) {
+          m.material.color.setHex(0xD19A55);
+          m.material.emissive.setHex(0x5A3A14);
+          m.material.emissiveIntensity = 0.45;
+        } else {
+          m.material.color.setHex(0x9A6F66);
+          m.material.emissive.setHex(0x000000);
+          m.material.emissiveIntensity = 0;
+        }
+      });
+    });
+    this.primaryMeshes = primary;
+  }
+
+  renderVals() {
+    var cur = this.current();
+    var names = (list) => list.map((k) => HX_NAMES[k]).join(', ');
+    return {
+      setCanvas: this.setCanvas,
+      onDown: this.onDown,
+      onMove: this.onMove,
+      onUp: this.onUp,
+      showFront: this.showFront,
+      showBack: this.showBack,
+      toggleAuto: this.toggleAuto,
+      loading: !this.state.ready,
+      autoPressed: this.state.auto ? 'true' : 'false',
+      autoLabel: this.state.auto ? 'Pausar' : 'Girar',
+      programs: HX_PROGRAMS.map((p) => {
+        var on = p.id === cur.prog.id;
+        return { label: p.label, sub: p.sub, pressed: on ? 'true' : 'false',
+          bg: on ? '#1C211F' : '#FBF8F2', fg: on ? '#F4EFE6' : '#1C211F', border: on ? '#1C211F' : '#E2D9CA',
+          pick: () => this.setState({ prog: p.id, ex: p.exercises[0].id }) };
+      }),
+      exercises: cur.prog.exercises.map((e) => {
+        var on = e.id === cur.ex.id;
+        return { name: e.name, pressed: on ? 'true' : 'false',
+          bg: on ? '#E1EDE7' : '#FBF8F2', fg: on ? '#1F4D43' : '#1C211F', border: on ? '#2E6B5E' : '#E2D9CA',
+          pick: () => this.setState({ ex: e.id }) };
+      }),
+      exName: cur.ex.name,
+      primaryText: names(cur.ex.p),
+      secondaryText: names(cur.ex.s),
+      hasNote: !!cur.prog.note,
+      note: cur.prog.note,
+      canvasLabel: 'Cuerpo en 3D. ' + cur.ex.name + ': trabaja ' + names(cur.ex.p) + '.'
+    };
+  }
+}
+</script>
+</body>
+</html>
