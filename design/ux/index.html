@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hércules · Pantallas</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+body{margin:0;padding:32px;background:var(--marmol);color:var(--bronce);font-family:var(--font-sans)}
+header{display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-0.02em}
+h2{margin:32px 0 12px;font-size:20px}
+p{margin:8px 0 0;color:var(--bronce-suave);max-width:680px;line-height:1.5}
+.grid{display:grid;gap:16px}
+.app-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.web-grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.card{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none;font-size:14px;font-weight:600}
+.card img{width:100%;border-radius:var(--radius-md);border:1px solid var(--piedra);background:#fff}
+.web img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card:hover span,.card:focus-visible span{color:var(--patina)}
+.card:focus-visible{outline:3px solid var(--patina);outline-offset:4px;border-radius:var(--radius-md)}
+</style>
+</head>
+<body>
+<header><img src="../branding/logo/hercules-pesa.svg" alt=""><h1>Pantallas de Hércules</h1></header>
+<p>Prototipo navegable: abre una pantalla para usarla. Los datos que aparecen son de ejemplo, no de personas reales.</p>
+<h2>App del usuario</h2>
+<div class="grid app-grid">
+<a class="card app" href="mockups/Login.dc.html"><img src="capturas/00-login.png" alt="Captura: Inicio de sesión" loading="lazy"><span>Inicio de sesión</span></a>
+<a class="card app" href="mockups/Main.dc.html"><img src="capturas/01-consentimiento.png" alt="Captura: 1. Consentimiento" loading="lazy"><span>1. Consentimiento</span></a>
+<a class="card app" href="mockups/Salud.dc.html"><img src="capturas/02-cuestionario-salud.png" alt="Captura: 2. Cuestionario de salud (PAR-Q)" loading="lazy"><span>2. Cuestionario de salud (PAR-Q)</span></a>
+<a class="card app" href="mockups/Escaneo.dc.html"><img src="capturas/03-evaluacion-camara.png" alt="Captura: 3. Evaluación por cámara" loading="lazy"><span>3. Evaluación por cámara</span></a>
+<a class="card app" href="mockups/Plan.dc.html"><img src="capturas/04-plan-de-hoy.png" alt="Captura: 4. Plan de hoy" loading="lazy"><span>4. Plan de hoy</span></a>
+<a class="card app" href="mockups/Progreso.dc.html"><img src="capturas/05-progreso.png" alt="Captura: 5. Progreso" loading="lazy"><span>5. Progreso</span></a>
+<a class="card app" href="mockups/Caso.dc.html"><img src="capturas/06-respuesta-profesional.png" alt="Captura: 6. Respuesta del profesional" loading="lazy"><span>6. Respuesta del profesional</span></a>
+<a class="card app" href="mockups/Explorador.dc.html"><img src="capturas/07-explorador-3d.png" alt="Captura: 7. Explorador muscular 3D" loading="lazy"><span>7. Explorador muscular 3D</span></a>
+</div>
+<h2>Web</h2>
+<div class="grid web-grid">
+<a class="card web" href="mockups/Portal.dc.html"><img src="capturas/08-portal-cola-clinica.png" alt="Captura: 8. Portal profesional: cola clínica" loading="lazy"><span>8. Portal profesional: cola clínica</span></a>
+<a class="card web" href="landing/Landing.dc.html"><img src="capturas/10-landing.png" alt="Captura: Landing con lista de espera" loading="lazy"><span>Landing con lista de espera</span></a>
+<a class="card web" href="mockups/Logos.dc.html"><img src="capturas/09-opciones-logo.png" alt="Captura: Opciones de logo (elegida la D)" loading="lazy"><span>Opciones de logo (elegida la D)</span></a>
+</div>
+</body>
+</html>

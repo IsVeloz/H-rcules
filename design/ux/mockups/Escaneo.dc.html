@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evaluación por cámara</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E6B5E}a:hover{color:#1F4D43}
+</style>
+</helmet>
+<main style="width:390px;height:844px;box-sizing:border-box;background:#141816;font-family:Inter,system-ui,sans-serif;color:#1C211F;display:flex;flex-direction:column;position:relative;overflow:hidden">
+<section aria-label="Vista de cámara" style="height:540px;position:relative;background:#1C211F;color:#FFFFFF">
+<svg role="img" aria-label="Puntos corporales detectados en una flexo-extensión, codo a 92 grados" width="390" height="540" viewBox="0 0 390 540" style="position:absolute;left:0;top:0">
+<line x1="20" y1="432" x2="370" y2="432" stroke="#2C3330" stroke-width="2"></line>
+<g stroke="#8FD3BE" stroke-width="4" stroke-linecap="round">
+<line x1="62" y1="420" x2="128" y2="402"></line>
+<line x1="128" y1="402" x2="196" y2="384"></line>
+<line x1="196" y1="384" x2="278" y2="360"></line>
+<line x1="278" y1="360" x2="286" y2="402"></line>
+<line x1="286" y1="402" x2="282" y2="430"></line>
+<line x1="278" y1="360" x2="300" y2="348"></line>
+</g>
+<path d="M286 382 A20 20 0 0 1 266 398" fill="none" stroke="#E0B074" stroke-width="2"></path>
+<g fill="#FFFFFF">
+<circle cx="62" cy="420" r="5"></circle><circle cx="128" cy="402" r="5"></circle><circle cx="196" cy="384" r="5"></circle><circle cx="278" cy="360" r="5"></circle><circle cx="286" cy="402" r="5"></circle><circle cx="282" cy="430" r="5"></circle>
+</g>
+<circle cx="314" cy="340" r="15" fill="none" stroke="#8FD3BE" stroke-width="3"></circle>
+<text x="226" y="414" fill="#E0B074" font-size="13" font-weight="600" font-family="Inter, sans-serif">92°</text>
+</svg>
+<div style="position:absolute;left:16px;right:16px;top:20px;display:flex;align-items:center;gap:8px">
+<a href="Salud.dc.html" aria-label="Cerrar evaluación" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</a>
+<span style="margin-left:auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,0.12);font-size:12.5px;color:#FFFFFF">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+Se analiza en tu teléfono
+</span>
+</div>
+<div style="position:absolute;left:24px;top:96px">
+<div style="font-family:Inter,sans-serif;font-weight:700;font-size:72px;line-height:1">8</div>
+<div style="font-size:14px;color:#C9CFCB;margin-top:4px">de 12 repeticiones válidas</div>
+</div>
+<div style="position:absolute;left:24px;right:24px;top:470px;display:flex;justify-content:center">
+<span style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#FFFFFF;color:#1C211F;font-size:14px;font-weight:500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E6B5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+Buen rango: el codo llega a 92°
+</span>
+</div>
+</section>
+<section aria-label="Resumen de la serie" style="flex:1;margin-top:-16px;background:#F4EFE6;border-radius:20px 20px 0 0;padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;position:relative">
+<div>
+<h1 style="margin:0;font-family:Inter,sans-serif;font-size:20px;font-weight:700">Flexo-extensiones</h1>
+<p style="margin:2px 0 0;font-size:13px;color:#4E5551">Serie 2 de 3 · técnica en tiempo real</p>
+</div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+<li style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#FBF8F2;border:1px solid #E2D9CA;border-radius:10px;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#2E6B5E"></span>Cadera alineada<span style="margin-left:auto;color:#1F4D43;font-weight:600">Bien</span></li>
+<li style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#FBF8F2;border:1px solid #E2D9CA;border-radius:10px;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#B07A3A"></span>Rango completo<span style="margin-left:auto;color:#8A5A22;font-weight:600">7 de 8</span></li>
+<li style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#FBF8F2;border:1px solid #E2D9CA;border-radius:10px;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#2E6B5E"></span>Ritmo de bajada<span style="margin-left:auto;color:#1F4D43;font-weight:600">2 s</span></li>
+</ul>
+<a href="Plan.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:#1C211F;color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:none">Terminar serie</a>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

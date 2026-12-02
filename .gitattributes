@@ -1,0 +1,4 @@
+# Librerías de terceros: fuera de las estadísticas de lenguaje y sin diffs.
+design/vendor/** linguist-vendored -diff
+# Contrato generado: se regenera con `npm run openapi`.
+packages/api-contract/openapi.json linguist-generated
