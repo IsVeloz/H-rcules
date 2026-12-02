@@ -16,8 +16,7 @@ class HxTabItem {
 
 /// Barra de pestañas inferior. Máximo cuatro destinos.
 class HxTabBar extends StatelessWidget {
-  HxTabBar({super.key, required this.items, required this.currentIndex, required this.onSelected})
-      : assert(items.length >= 2 && items.length <= 4, 'Usa entre 2 y 4 destinos');
+  const HxTabBar({super.key, required this.items, required this.currentIndex, required this.onSelected});
 
   final List<HxTabItem> items;
   final int currentIndex;
@@ -25,6 +24,8 @@ class HxTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // La validación va aquí y no en el constructor: un constructor const no puede leer `items.length`.
+    assert(items.length >= 2 && items.length <= 4, 'Usa entre 2 y 4 destinos');
     return NavigationBarTheme(
       data: NavigationBarThemeData(
         height: 72,

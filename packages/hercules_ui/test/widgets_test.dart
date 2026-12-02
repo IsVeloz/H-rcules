@@ -47,7 +47,7 @@ void main() {
     await tester.pumpWidget(_wrap(HxChip(label: 'Carabineros', subtitle: 'Prueba de admisión', selected: true, strong: true, onSelected: () => picks++)));
     await tester.tap(find.text('Carabineros'));
     expect(picks, 1);
-    expect(tester.getSemantics(find.byType(HxChip)), containsSemantics(isButton: true, isSelected: true));
+    expect(tester.getSemantics(find.byType(HxChip)), isSemantics(isButton: true, isSelected: true));
   });
 
   testWidgets('HxProgressBar acota el valor entre 0 y el máximo', (WidgetTester tester) async {
