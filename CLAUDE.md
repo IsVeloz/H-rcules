@@ -15,7 +15,7 @@ Prototipo de entrenamiento de fuerza personalizado. La persona entrega sus datos
 - `infra/docker`: Docker Compose de desarrollo (PostgreSQL, Keycloak con el realm `hercules`, NATS, API).
 - `docs/adr`: decisiones de arquitectura. Lee 0003 antes de tocar datos de salud.
 - `docs/producto/documentacion-inicial.md`: requisitos (RF/RNF), reglas clínicas, modelo de datos y hoja de ruta.
-- `devices/torso-sensor`: firmware C++ (PlatformIO) y guía de armado del sensor opcional con ESP32. Se verifica con `pio test -e native` y `pio run -e banco -e bateria`.
+- `devices/torso-sensor`: firmware C++ (PlatformIO) y guía de armado (`docs/guia-armado.md`) del sensor opcional con ESP32. Se verifica con `pio test -e native` y `pio run -e banco -e bateria`.
 - `design/`: marca (`branding/`), tokens, 12 componentes React (`components/`) y mockups navegables (`ux/`). Las pantallas nuevas deben respetar `design/branding/README.md` y usar los tokens. `design/vendor/` es de terceros: no se edita (ver `THIRD_PARTY_NOTICES.md`).
 
 ## Comandos (desde `services/api`)

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Los cinco cables del sensor</title><desc id="d">VCC a 3V3 rojo, GND a GND negro, SCL a D22 azul, SDA a D21 verde, INT a D19 morado. XDA, XCL y AD0 quedan libres.</desc>
+<rect width="1000" height="620" fill="#fff"/>
+<text x="500" y="42" font-size="24" text-anchor="middle" font-weight="bold" fill="#1f1b16">Cinco cables hembra-hembra, con el USB desconectado</text>
+<rect x="80" y="75" width="230" height="440" rx="12" fill="#2f3437"/><rect x="155" y="500" width="80" height="38" rx="5" fill="#c9c9c9" stroke="#1f1b16"/>
+<text x="170" y="280" font-size="26" text-anchor="middle" font-weight="bold" fill="#fff">ESP32</text>
+<text x="195" y="525" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f1b16">USB</text>
+<rect x="690" y="75" width="230" height="440" rx="12" fill="#3f5f8a"/>
+<text x="830" y="280" font-size="26" text-anchor="middle" font-weight="bold" fill="#fff">GY-521</text>
+<line x1="310" y1="125" x2="690" y2="125" stroke="#1565c0" stroke-width="7"/>
+<circle cx="310" cy="125" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<circle cx="690" cy="125" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="290" y="133" font-size="23" text-anchor="end" font-weight="bold" fill="#fff">D22</text>
+<text x="710" y="133" font-size="23" text-anchor="start" font-weight="bold" fill="#fff">SCL</text>
+<text x="500" y="112" font-size="18" text-anchor="middle" font-weight="bold" fill="#1565c0">1 · azul</text>
+<line x1="310" y1="207" x2="690" y2="207" stroke="#2e7d32" stroke-width="7"/>
+<circle cx="310" cy="207" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<circle cx="690" cy="207" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="290" y="215" font-size="23" text-anchor="end" font-weight="bold" fill="#fff">D21</text>
+<text x="710" y="215" font-size="23" text-anchor="start" font-weight="bold" fill="#fff">SDA</text>
+<text x="500" y="194" font-size="18" text-anchor="middle" font-weight="bold" fill="#2e7d32">2 · verde</text>
+<line x1="310" y1="289" x2="690" y2="289" stroke="#7b1fa2" stroke-width="7"/>
+<circle cx="310" cy="289" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<circle cx="690" cy="289" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="290" y="297" font-size="23" text-anchor="end" font-weight="bold" fill="#fff">D19</text>
+<text x="710" y="297" font-size="23" text-anchor="start" font-weight="bold" fill="#fff">INT</text>
+<text x="500" y="276" font-size="18" text-anchor="middle" font-weight="bold" fill="#7b1fa2">3 · morado</text>
+<line x1="310" y1="371" x2="690" y2="371" stroke="#222" stroke-width="7"/>
+<circle cx="310" cy="371" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<circle cx="690" cy="371" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="290" y="379" font-size="23" text-anchor="end" font-weight="bold" fill="#fff">GND</text>
+<text x="710" y="379" font-size="23" text-anchor="start" font-weight="bold" fill="#fff">GND</text>
+<text x="500" y="358" font-size="18" text-anchor="middle" font-weight="bold" fill="#222">4 · negro</text>
+<line x1="310" y1="453" x2="690" y2="453" stroke="#c62828" stroke-width="7"/>
+<circle cx="310" cy="453" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<circle cx="690" cy="453" r="9" fill="#e8c66a" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="290" y="461" font-size="23" text-anchor="end" font-weight="bold" fill="#fff">3V3</text>
+<text x="710" y="461" font-size="23" text-anchor="start" font-weight="bold" fill="#fff">VCC</text>
+<text x="500" y="440" font-size="18" text-anchor="middle" font-weight="bold" fill="#c62828">5 · rojo</text>
+<text x="500" y="572" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f1b16">El dibujo muestra qué pin va con cuál, no su posición real. Busca el nombre impreso en cada placa.</text>
+<text x="500" y="600" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f1b16">XDA, XCL y AD0 quedan libres. Los colores son solo una ayuda.</text>
+</svg>
