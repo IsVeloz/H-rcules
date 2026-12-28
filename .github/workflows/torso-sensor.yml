@@ -31,9 +31,22 @@ jobs:
       - run: pip install platformio==6.2.0
       - run: pio test -e native
       - run: pio run -e banco -e bateria
+      # Un solo archivo por versión, para cargarlo desde el navegador en la dirección 0x0.
+      - name: Unir cada firmware en un archivo
+        run: |
+          pip install esptool==5.1.0
+          boot_app0="$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin"
+          mkdir -p dist
+          for env in banco bateria; do
+            build=".pio/build/$env"
+            python -m esptool --chip esp32 merge-bin --output "dist/sensor-torso-$env.bin" \
+              0x1000 "$build/bootloader.bin" 0x8000 "$build/partitions.bin" \
+              0xe000 "$boot_app0" 0x10000 "$build/firmware.bin"
+            python -m esptool --chip esp32 image-info "$build/firmware.bin"
+          done
+          ls -l dist
       - uses: actions/upload-artifact@v4
         with:
           name: firmware-torso-sensor
-          path: |
-            devices/torso-sensor/.pio/build/*/firmware.factory.bin
-            devices/torso-sensor/.pio/build/*/firmware.bin
+          path: devices/torso-sensor/dist/*.bin
+          if-no-files-found: error
