@@ -1,0 +1,34 @@
+name: Reglas de pose
+
+on:
+  push:
+    branches: [main]
+    paths: ['ml/pose-rules/**', '.github/workflows/pose-rules.yml']
+  pull_request:
+    paths: ['ml/pose-rules/**', '.github/workflows/pose-rules.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pose-rules-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Analizar y probar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ml/pose-rules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          # Versión fija para que el CI sea reproducible; súbela a mano.
+          sdk: 3.14.5
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - run: dart test

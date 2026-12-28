@@ -8,10 +8,11 @@ Prototipo de entrenamiento de fuerza personalizado. La persona entrega sus datos
 
 ## Mapa del repositorio
 
-- `services/api`: backend NestJS 11 + Kysely + PostgreSQL 16. Es la única parte con pruebas automatizadas hoy. Ver `services/api/README.md`.
+- `services/api`: backend NestJS 11 + Kysely + PostgreSQL 16. Ver `services/api/README.md`.
 - `packages/hercules_ui`: sistema de diseño en Flutter (componentes `Hx*`).
 - `packages/api-contract/openapi.json`: contrato generado. No se edita a mano: `cd services/api && npm run openapi`.
-- `apps/mobile`, `apps/portal`, `ml/pose-rules`, `infra/k8s`, `infra/ansible`: por construir (solo README).
+- `ml/pose-rules`: paquete Dart puro que cuenta repeticiones y revisa técnica sobre los puntos de MediaPipe. Se verifica con `dart format`, `dart analyze --fatal-infos` y `dart test`.
+- `apps/mobile`, `apps/portal`, `infra/k8s`, `infra/ansible`: por construir (solo README).
 - `infra/docker`: Docker Compose de desarrollo (PostgreSQL, Keycloak con el realm `hercules`, NATS, API).
 - `docs/adr`: decisiones de arquitectura. Lee 0003 antes de tocar datos de salud.
 - `docs/producto/documentacion-inicial.md`: requisitos (RF/RNF), reglas clínicas, modelo de datos y hoja de ruta.

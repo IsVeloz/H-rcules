@@ -39,7 +39,7 @@ Hércules reconoce el cuerpo de la persona con la cámara del teléfono, arma un
 | Infraestructura de desarrollo | `infra/docker` | ✅ PostgreSQL, Keycloak, NATS y API |
 | App móvil | `apps/mobile` | ⏳ Por construir |
 | Portal profesional | `apps/portal` | ⏳ Por construir |
-| Conteo de repeticiones | `ml/pose-rules` | ⏳ Por construir |
+| Conteo de repeticiones y técnica | `ml/pose-rules` | 🟡 Flexo-extensiones con pruebas sintéticas; falta validar con videos |
 | Despliegue (k3s, Ansible) | `infra/k8s`, `infra/ansible` | ⏳ Fase 5 |
 
 ## Estructura
@@ -116,6 +116,7 @@ La marca, los componentes y los prototipos están en [`design/`](design/README.m
 - [0001: Monorepo](docs/adr/0001-monorepo.md)
 - [0002: Backend en NestJS](docs/adr/0002-backend-nestjs.md)
 - [0003: El consentimiento como puerta](docs/adr/0003-consentimiento-como-puerta.md)
+- [0004: Reglas de pose en Dart puro](docs/adr/0004-reglas-de-pose-en-dart.md)
 
 ## Contribuir
 
