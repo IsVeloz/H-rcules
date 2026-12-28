@@ -11,3 +11,7 @@ NestJS 11 con TypeScript estricto, Kysely sobre PostgreSQL, migraciones SQL vers
 
 ## Consecuencias
 Un solo lenguaje para backend y portal (TypeScript), contratos OpenAPI compartidos y pruebas que corren sin Docker gracias a `pg-mem`. Las pruebas contra PostgreSQL real corren en CI con Docker Compose.
+
+## Nota (diciembre de 2026): módulos CommonJS
+
+La API compila a CommonJS y las pruebas corren en Jest con ts-jest. Por eso se fija Kysely en `~0.28` y jose en `^5`: Kysely 0.29 y jose 6 se publican solo como ESM y Jest no los carga en modo CommonJS. Dependabot ignora esas versiones. Migrar a ESM (o a otro ejecutor de pruebas) es una decisión aparte, que irá junto con la actualización a NestJS 12.

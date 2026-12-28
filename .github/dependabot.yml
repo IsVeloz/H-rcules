@@ -5,8 +5,19 @@ updates:
     schedule: { interval: weekly, day: monday, timezone: America/Santiago }
     open-pull-requests-limit: 5
     groups:
-      nestjs: { patterns: ['@nestjs/*'] }
-      dev: { dependency-type: development }
+      # Todo NestJS junto (también @nestjs/testing): sus paquetes deben ir en la misma versión.
+      nestjs:
+        patterns: ['@nestjs/*']
+      dev:
+        dependency-type: development
+        exclude-patterns: ['@nestjs/*']
+    ignore:
+      # Las versiones mayores se migran a mano, con su propia rama y pruebas.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # Desde 0.29 Kysely solo se publica como ESM; la API compila a CommonJS y Jest no lo carga (ver ADR 0002).
+      - dependency-name: kysely
+        versions: ['>=0.29.0']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
