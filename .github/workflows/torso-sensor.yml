@@ -1,0 +1,39 @@
+name: Sensor de torso
+
+on:
+  push:
+    # Las ramas del sensor compilan aquí antes de abrir el PR.
+    branches: [main, 'feat/sensor-*']
+    paths: ['devices/torso-sensor/**', '.github/workflows/torso-sensor.yml']
+  pull_request:
+    paths: ['devices/torso-sensor/**', '.github/workflows/torso-sensor.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: torso-sensor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Probar y compilar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: devices/torso-sensor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install platformio==6.2.0
+      - run: pio test -e native
+      - run: pio run -e banco -e bateria
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-torso-sensor
+          path: |
+            devices/torso-sensor/.pio/build/*/firmware.factory.bin
+            devices/torso-sensor/.pio/build/*/firmware.bin
