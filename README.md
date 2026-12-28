@@ -36,6 +36,7 @@ Hércules reconoce el cuerpo de la persona con la cámara del teléfono, arma un
 | Mockups y landing | `design/ux` | ✅ 11 pantallas navegables con capturas |
 | Documentación de producto | `docs/producto` | ✅ Requisitos, arquitectura, datos y hoja de ruta |
 | Sistema de diseño Flutter | `packages/hercules_ui` | 🟡 Componentes listos, primera compilación en CI |
+| Sensor de torso (ESP32, opcional) | `devices/torso-sensor` | 🟡 Firmware compilado y con pruebas; falta probarlo en la tarjeta |
 | Infraestructura de desarrollo | `infra/docker` | ✅ PostgreSQL, Keycloak, NATS y API |
 | App móvil | `apps/mobile` | ⏳ Por construir |
 | Portal profesional | `apps/portal` | ⏳ Por construir |
@@ -54,6 +55,8 @@ hercules/
 ├── packages/
 │   ├── hercules_ui/       Sistema de diseño en Flutter (componentes Hx*)
 │   └── api-contract/      Contrato OpenAPI generado desde el backend
+├── devices/
+│   └── torso-sensor/      Firmware y guía de armado del sensor con ESP32
 ├── ml/
 │   └── pose-rules/        Reglas de conteo de repeticiones y datos de validación
 ├── design/

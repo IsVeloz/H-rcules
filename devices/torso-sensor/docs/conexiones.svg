@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Conexiones del sensor de torso</title><desc id="d">Etapa 1: la ESP32 se une al módulo GY-521 con cinco cables. Etapa 2: batería, cargador, interruptor y elevador alimentan el pin VIN, y un divisor mide la batería en D34.</desc>
+<rect width="1200" height="690" fill="#fff"/>
+<rect x="15" y="55" width="500" height="560" rx="12" fill="#faf5ea"/><rect x="755" y="55" width="430" height="560" rx="12" fill="#eef4f8"/>
+<text x="35" y="85" font-size="19" text-anchor="start" font-weight="bold" fill="#1f1b16">Etapa 2: batería</text>
+<text x="35" y="107" font-size="14" text-anchor="start" font-weight="normal" fill="#1f1b16">Ármala cuando la etapa 1 funcione.</text>
+<text x="775" y="85" font-size="19" text-anchor="start" font-weight="bold" fill="#1f1b16">Etapa 1: sensor</text>
+<text x="775" y="107" font-size="14" text-anchor="start" font-weight="normal" fill="#1f1b16">Con la tarjeta conectada al computador por USB.</text>
+<polyline points="740,293 795,293 795,190 960,190" fill="none" stroke="#7b1fa2" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="740,249 850,249 850,366 960,366" fill="none" stroke="#2e7d32" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="740,205 885,205 885,410 960,410" fill="none" stroke="#1565c0" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="740,454 960,454" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="740,498 960,498" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="190,454 300,454" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="190,498 212,498" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="262,498 300,498" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="430,454 540,454" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="430,498 540,498" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="80,335 80,430" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="150,335 150,430" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="281,498 281,460" fill="none" stroke="#d9730d" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M281 460 a6 6 0 0 0 0 -12" fill="none" stroke="#d9730d" stroke-width="3.5"/>
+<polyline points="281,448 281,205 320,205" fill="none" stroke="#d9730d" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="380,205 540,205" fill="none" stroke="#d9730d" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="440,205 440,260" fill="none" stroke="#d9730d" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="440,320 440,454" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="500,205 500,284" fill="none" stroke="#d9730d" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="500,296 500,454" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="281" cy="498" r="5.5" fill="#c62828"/>
+<circle cx="440" cy="205" r="5.5" fill="#d9730d"/>
+<circle cx="500" cy="205" r="5.5" fill="#d9730d"/>
+<circle cx="440" cy="454" r="5.5" fill="#222"/>
+<circle cx="500" cy="454" r="5.5" fill="#222"/>
+<rect x="320" y="194" width="60" height="22" fill="#fff" stroke="#1f1b16" stroke-width="1.5"/><rect x="429" y="260" width="22" height="60" fill="#fff" stroke="#1f1b16" stroke-width="1.5"/>
+<path d="M484 284H516M484 296H516" stroke="#1f1b16" stroke-width="3.5"/>
+<text x="350" y="184" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f1b16">R1 100 kΩ</text>
+<text x="421" y="295" font-size="14" text-anchor="end" font-weight="normal" fill="#1f1b16">R2 100 kΩ</text>
+<text x="493" y="340" font-size="14" text-anchor="end" font-weight="normal" fill="#1f1b16">C1</text>
+<text x="493" y="358" font-size="14" text-anchor="end" font-weight="normal" fill="#1f1b16">100 nF</text>
+<circle cx="212" cy="498" r="5.5" fill="#c62828"/>
+<circle cx="262" cy="498" r="5.5" fill="#c62828"/>
+<path d="M212 498L256 474" stroke="#1f1b16" stroke-width="3.5"/>
+<text x="237" y="528" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f1b16">Interruptor</text>
+<rect x="45" y="240" width="140" height="95" rx="8" fill="#dfe7d5" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="115" y="275" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f1b16">Batería Li-Po</text>
+<text x="115" y="295" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f1b16">3,7 V</text>
+<text x="80" y="326" font-size="18" text-anchor="middle" font-weight="bold" fill="#1f1b16">−</text>
+<text x="150" y="326" font-size="18" text-anchor="middle" font-weight="bold" fill="#1f1b16">+</text>
+<rect x="45" y="430" width="145" height="115" rx="8" fill="#cfe0f1" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="80" y="443" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f1b16">B−</text>
+<text x="150" y="443" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f1b16">B+</text>
+<text x="183" y="461" font-size="13" text-anchor="end" font-weight="normal" fill="#1f1b16">OUT−</text>
+<text x="183" y="503" font-size="13" text-anchor="end" font-weight="normal" fill="#1f1b16">OUT+</text>
+<text x="117" y="530" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f1b16">Cargador TP4056</text>
+<rect x="300" y="430" width="130" height="115" rx="8" fill="#cfe0f1" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="308" y="459" font-size="13" text-anchor="start" font-weight="normal" fill="#1f1b16">VIN−</text>
+<text x="308" y="503" font-size="13" text-anchor="start" font-weight="normal" fill="#1f1b16">VIN+</text>
+<text x="422" y="459" font-size="13" text-anchor="end" font-weight="normal" fill="#1f1b16">OUT−</text>
+<text x="422" y="503" font-size="13" text-anchor="end" font-weight="normal" fill="#1f1b16">OUT+</text>
+<text x="365" y="530" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f1b16">MT3608 a 5,0 V</text>
+<rect x="540" y="120" width="200" height="450" rx="8" fill="#2f3437" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="640" y="350" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff">ESP32</text>
+<text x="640" y="373" font-size="15" text-anchor="middle" font-weight="normal" fill="#fff">30 pines</text>
+<rect x="605" y="555" width="70" height="32" rx="8" fill="#c9c9c9" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="640" y="576" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f1b16">USB</text>
+<text x="550" y="210" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">D34</text>
+<text x="550" y="459" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">GND</text>
+<text x="550" y="503" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">VIN</text>
+<text x="730" y="210" font-size="15" text-anchor="end" font-weight="bold" fill="#fff">D22</text>
+<text x="730" y="254" font-size="15" text-anchor="end" font-weight="bold" fill="#fff">D21</text>
+<text x="730" y="298" font-size="15" text-anchor="end" font-weight="bold" fill="#fff">D19</text>
+<text x="730" y="459" font-size="15" text-anchor="end" font-weight="bold" fill="#fff">GND</text>
+<text x="730" y="503" font-size="15" text-anchor="end" font-weight="bold" fill="#fff">3V3</text>
+<rect x="960" y="160" width="190" height="370" rx="8" fill="#3f5f8a" stroke="#1f1b16" stroke-width="1.5"/>
+<text x="1090" y="340" font-size="20" text-anchor="middle" font-weight="bold" fill="#fff">GY-521</text>
+<text x="1090" y="362" font-size="14" text-anchor="middle" font-weight="normal" fill="#fff">MPU-6050</text>
+<text x="970" y="195" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">INT</text>
+<text x="970" y="239" font-size="15" text-anchor="start" font-weight="normal" fill="#fff">AD0</text>
+<text x="970" y="283" font-size="15" text-anchor="start" font-weight="normal" fill="#fff">XCL</text>
+<text x="970" y="327" font-size="15" text-anchor="start" font-weight="normal" fill="#fff">XDA</text>
+<text x="970" y="371" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">SDA</text>
+<text x="970" y="415" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">SCL</text>
+<text x="970" y="459" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">GND</text>
+<text x="970" y="503" font-size="15" text-anchor="start" font-weight="bold" fill="#fff">VCC</text>
+<text x="775" y="560" font-size="14" text-anchor="start" font-weight="normal" fill="#1f1b16">AD0, XCL y XDA quedan sin conectar.</text>
+<text x="35" y="580" font-size="14" text-anchor="start" font-weight="normal" fill="#1f1b16">Los cables se unen solo donde hay un punto.</text>
+<text x="35" y="600" font-size="14" text-anchor="start" font-weight="bold" fill="#c62828">Ajusta el MT3608 a 5,0 V antes de conectarlo a la ESP32.</text>
+<text x="600" y="650" font-size="15" text-anchor="middle" font-weight="bold" fill="#c62828">No conectes el USB de la ESP32 con el interruptor de la batería encendido. El orden de los pines puede variar: guíate por el nombre impreso.</text>
+</svg>
