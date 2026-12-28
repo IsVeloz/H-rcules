@@ -46,4 +46,4 @@ flutter test
 cd example && flutter run
 ```
 
-Requiere Flutter 3.27 o superior (usa `Color.withValues`).
+Requiere Flutter 3.50 o superior. Los componentes importan `package:material_ui/material_ui.dart`, que reemplaza a `package:flutter/material.dart` desde Flutter 3.47.

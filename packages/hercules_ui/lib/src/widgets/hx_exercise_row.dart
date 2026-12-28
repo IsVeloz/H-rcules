@@ -1,11 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 import 'hx_badge.dart';
 
 /// Fila de ejercicio del plan.
 class HxExerciseRow extends StatelessWidget {
-  const HxExerciseRow({super.key, required this.name, this.index, this.detail, this.tag, this.onTap});
+  const HxExerciseRow(
+      {super.key,
+      required this.name,
+      this.index,
+      this.detail,
+      this.tag,
+      this.onTap});
 
   final String name;
   final int? index;
@@ -19,12 +25,15 @@ class HxExerciseRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: HxColors.marmolClaro,
-      shape: const RoundedRectangleBorder(borderRadius: HxRadius.mdAll, side: BorderSide(color: HxColors.piedra)),
+      shape: const RoundedRectangleBorder(
+          borderRadius: HxRadius.mdAll,
+          side: BorderSide(color: HxColors.piedra)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: HxSpace.s3, vertical: 10),
+          padding:
+              const EdgeInsets.symmetric(horizontal: HxSpace.s3, vertical: 10),
           child: Row(
             children: <Widget>[
               if (index != null) ...<Widget>[
@@ -33,8 +42,13 @@ class HxExerciseRow extends StatelessWidget {
                     width: 28,
                     height: 28,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(color: HxColors.neutralTinte, borderRadius: HxRadius.smAll),
-                    child: Text('$index', style: HxText.small.copyWith(color: HxColors.bronce, fontWeight: FontWeight.w600)),
+                    decoration: const BoxDecoration(
+                        color: HxColors.neutralTinte,
+                        borderRadius: HxRadius.smAll),
+                    child: Text('$index',
+                        style: HxText.small.copyWith(
+                            color: HxColors.bronce,
+                            fontWeight: FontWeight.w600)),
                   ),
                 ),
                 const SizedBox(width: HxSpace.s3),
@@ -43,7 +57,9 @@ class HxExerciseRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(name, style: HxText.body.copyWith(fontWeight: FontWeight.w600)),
+                    Text(name,
+                        style:
+                            HxText.body.copyWith(fontWeight: FontWeight.w600)),
                     if (detail != null) Text(detail!, style: HxText.small),
                   ],
                 ),

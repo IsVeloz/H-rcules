@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 
@@ -7,7 +7,8 @@ enum HxBadgeTone { neutral, success, warning, danger }
 
 /// Etiqueta corta de estado o prioridad. El texto siempre acompaña al color.
 class HxBadge extends StatelessWidget {
-  const HxBadge({super.key, required this.label, this.tone = HxBadgeTone.neutral});
+  const HxBadge(
+      {super.key, required this.label, this.tone = HxBadgeTone.neutral});
 
   final String label;
   final HxBadgeTone tone;
@@ -24,7 +25,9 @@ class HxBadge extends StatelessWidget {
       decoration: BoxDecoration(color: bg, borderRadius: HxRadius.pill),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        child: Text(label, style: HxText.label.copyWith(color: fg, fontWeight: FontWeight.w600)),
+        child: Text(label,
+            style:
+                HxText.label.copyWith(color: fg, fontWeight: FontWeight.w600)),
       ),
     );
   }

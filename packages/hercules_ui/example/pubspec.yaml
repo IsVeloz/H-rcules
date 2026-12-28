@@ -8,5 +8,6 @@ dependencies:
     sdk: flutter
   hercules_ui:
     path: ../
+  material_ui: ^1.12.0
 flutter:
   uses-material-design: true

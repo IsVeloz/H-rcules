@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
 
@@ -25,8 +25,12 @@ class HxStatTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text(value, style: HxText.h2.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.4)),
-              Text(label, style: HxText.label.copyWith(fontWeight: FontWeight.w400, height: 1.35)),
+              Text(value,
+                  style: HxText.h2.copyWith(
+                      fontWeight: FontWeight.w800, letterSpacing: -0.4)),
+              Text(label,
+                  style: HxText.label
+                      .copyWith(fontWeight: FontWeight.w400, height: 1.35)),
             ],
           ),
         ),
