@@ -17,12 +17,24 @@ Hércules reconoce el cuerpo de la persona con la cámara del teléfono, arma un
 - **Supervisión humana.** El plan lo revisa un profesional (médico, kinesiólogo, nutricionista o entrenador), con retroalimentación sobre cada caso.
 - **Trazabilidad.** Cada acceso, permitido o negado, queda en una auditoría encadenada por hash que delata cualquier alteración.
 
+<p align="center">
+<img src="design/ux/capturas/00-login.png" width="160" alt="Inicio de sesión">
+<img src="design/ux/capturas/01-consentimiento.png" width="160" alt="Consentimiento">
+<img src="design/ux/capturas/03-evaluacion-camara.png" width="160" alt="Evaluación por cámara">
+<img src="design/ux/capturas/06-respuesta-profesional.png" width="160" alt="Respuesta del profesional">
+<img src="design/ux/capturas/07-explorador-3d.png" width="160" alt="Explorador muscular 3D">
+</p>
+
 ## Estado
 
 | Componente | Ruta | Estado |
 |---|---|---|
 | Backend: identidad, consentimiento, auditoría | `services/api` | ✅ Funcional y probado (27 pruebas, PostgreSQL real en CI) |
 | Contrato OpenAPI | `packages/api-contract` | ✅ Generado desde el backend |
+| Marca y sistema de diseño | `design/branding`, `design/tokens` | ✅ Logo, paleta, tipografía y voz |
+| Componentes web | `design/components` | ✅ 12 componentes React con galería |
+| Mockups y landing | `design/ux` | ✅ 11 pantallas navegables con capturas |
+| Documentación de producto | `docs/producto` | ✅ Requisitos, arquitectura, datos y hoja de ruta |
 | Sistema de diseño Flutter | `packages/hercules_ui` | 🟡 Componentes listos, primera compilación en CI |
 | Infraestructura de desarrollo | `infra/docker` | ✅ PostgreSQL, Keycloak, NATS y API |
 | App móvil | `apps/mobile` | ⏳ Por construir |
@@ -44,12 +56,18 @@ hercules/
 │   └── api-contract/      Contrato OpenAPI generado desde el backend
 ├── ml/
 │   └── pose-rules/        Reglas de conteo de repeticiones y datos de validación
+├── design/
+│   ├── branding/          Guía de marca, logo y exploraciones
+│   ├── tokens/            Tokens de diseño (JSON y CSS)
+│   ├── components/        12 componentes React (window.Hercules)
+│   └── ux/                Mockups navegables, landing y capturas
 ├── infra/
 │   ├── docker/            Docker Compose para desarrollo y piloto en Linux
 │   ├── k8s/               Manifiestos de k3s
 │   └── ansible/           Preparación de servidores Ubuntu
 └── docs/
-    └── adr/               Decisiones de arquitectura
+    ├── adr/               Decisiones de arquitectura
+    └── producto/          Requisitos, arquitectura, datos, seguridad y hoja de ruta
 ```
 
 ## Stack
@@ -88,6 +106,10 @@ El repositorio incluye [`CLAUDE.md`](CLAUDE.md), con el mapa del proyecto, los c
 git clone https://github.com/IsVeloz/H-rcules.git hercules && cd hercules
 claude
 ```
+
+## Diseño
+
+La marca, los componentes y los prototipos están en [`design/`](design/README.md); la documentación de producto, en [`docs/producto/documentacion-inicial.md`](docs/producto/documentacion-inicial.md).
 
 ## Decisiones de arquitectura
 

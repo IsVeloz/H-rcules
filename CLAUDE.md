@@ -14,6 +14,8 @@ Prototipo de entrenamiento de fuerza personalizado. La persona entrega sus datos
 - `apps/mobile`, `apps/portal`, `ml/pose-rules`, `infra/k8s`, `infra/ansible`: por construir (solo README).
 - `infra/docker`: Docker Compose de desarrollo (PostgreSQL, Keycloak con el realm `hercules`, NATS, API).
 - `docs/adr`: decisiones de arquitectura. Lee 0003 antes de tocar datos de salud.
+- `docs/producto/documentacion-inicial.md`: requisitos (RF/RNF), reglas clínicas, modelo de datos y hoja de ruta.
+- `design/`: marca (`branding/`), tokens, 12 componentes React (`components/`) y mockups navegables (`ux/`). Las pantallas nuevas deben respetar `design/branding/README.md` y usar los tokens. `design/vendor/` es de terceros: no se edita (ver `THIRD_PARTY_NOTICES.md`).
 
 ## Comandos (desde `services/api`)
 

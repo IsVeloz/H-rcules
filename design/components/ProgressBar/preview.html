@@ -1,0 +1,21 @@
+<!-- @dsCard group="Estado" height=110 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:16px;background:var(--marmol);font-family:"Inter",system-ui,sans-serif}</style>
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="../../vendor/react.production.min.js"></script>
+<script src="../../vendor/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var h = React.createElement, H = window.Hercules;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gap:16,maxWidth:350}},h(H.ProgressBar,{value:43,label:'Pregunta 3 de 7'}),h('div',{style:{background:'var(--bronce)',padding:12,borderRadius:12}},h(H.ProgressBar,{value:27,tone:'dark',label:'Vas en +1,1 kg estimados'}))));
+</script>
+</body>
+</html>

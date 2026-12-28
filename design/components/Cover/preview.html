@@ -1,0 +1,45 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:var(--marmol)}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--marmol)}
+svg{position:absolute;left:0;top:0}
+.patina{fill:var(--patina)}.bronce{fill:var(--bronce)}.oro{fill:var(--oro-bronce)}.piedra{fill:var(--piedra)}
+.disc{rx:var(--radius-lg)}.collar{rx:var(--radius-sm)}
+.text{position:absolute;left:40px;bottom:40px;max-width:440px}
+.name{margin:0;font-family:"Inter",system-ui,sans-serif;font-weight:800;font-size:88px;line-height:.95;letter-spacing:-0.02em;color:var(--bronce)}
+.tag{margin:12px 0 0;font-family:"Inter",system-ui,sans-serif;font-size:14px;color:var(--bronce-suave)}
+</style>
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="../../vendor/react.production.min.js"></script>
+<script src="../../vendor/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+</head>
+<body>
+<div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: patina discs 56x208, oro-bronce inner discs 24x144, bronce bar 440x16 and collars 28x112, piedra floor band 480x56 -->
+<!-- arrangement: one loaded barbell resting above a stone band, right of x=480, discs bleeding past the top step -->
+<!-- pattern: literal motif row, the barbell the logo is built on; discs and collars as pills from the radius scale -->
+<!-- steps: 16px gaps (space-4), disc corners radius-lg, collar corners radius-sm -->
+<rect class="piedra" x="480" y="232" width="480" height="56"/>
+<rect class="bronce" x="500" y="136" width="440" height="16" rx="8"/>
+<rect class="bronce collar" x="540" y="88" width="28" height="112"/>
+<rect class="bronce collar" x="872" y="88" width="28" height="112"/>
+<rect class="patina disc" x="584" y="40" width="56" height="208"/>
+<rect class="patina disc" x="800" y="40" width="56" height="208"/>
+<rect class="oro collar" x="656" y="72" width="24" height="144"/>
+<rect class="oro collar" x="760" y="72" width="24" height="144"/>
+</svg>
+<div class="text">
+<h1 class="name">Hércules</h1>
+<p class="tag">Fuerza con respaldo.</p>
+</div>
+</div>
+</body>
+</html>

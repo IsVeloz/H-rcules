@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portal profesional: cola clínica</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2E6B5E}a:hover{color:#1F4D43}
+button,input,textarea{font:inherit}
+th{text-align:left;font-weight:600;font-size:12.5px;color:#4E5551;padding:10px 12px;border-bottom:1px solid #E2D9CA;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #ECE5D8;font-size:14px;vertical-align:top}
+</style>
+</helmet>
+<div style="min-height:900px;box-sizing:border-box;background:#F4EFE6;font-family:Inter,system-ui,sans-serif;color:#1C211F;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 220px;max-width:260px;box-sizing:border-box;background:#1C211F;color:#FFFFFF;padding:24px 16px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<img src="../../branding/logo/hercules-pesa-claro.svg" alt="" width="34" height="34" style="display:block">
+<span style="font-family:Inter,sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.02em">hércules pro</span>
+</div>
+<nav aria-label="Secciones" style="display:flex;flex-direction:column;gap:4px">
+<a href="#cola" aria-current="page" style="display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:10px;background:#2C3330;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px">Cola clínica<span style="font-size:12px;background:#8FD3BE;color:#1F4D43;border-radius:999px;padding:2px 8px">10</span></a>
+<a href="#pacientes" style="display:flex;align-items:center;height:44px;padding:0 12px;border-radius:10px;color:#C9CFCB;text-decoration:none;font-size:14px">Mis usuarios</a>
+<a href="#agenda" style="display:flex;align-items:center;height:44px;padding:0 12px;border-radius:10px;color:#C9CFCB;text-decoration:none;font-size:14px">Revisiones programadas</a>
+<a href="#auditoria" style="display:flex;align-items:center;height:44px;padding:0 12px;border-radius:10px;color:#C9CFCB;text-decoration:none;font-size:14px">Mi registro de accesos</a>
+</nav>
+<div style="margin-top:auto;font-size:13px;color:#C9CFCB;line-height:1.4">Kinesiólogo<br>Sesión segura con MFA</div>
+</aside>
+<div style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+<div>
+<h1 style="margin:0;font-family:Inter,sans-serif;font-size:28px;font-weight:700">Cola clínica</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#4E5551">Casos abiertos por las reglas de alerta. Los de prioridad alta escalan al médico de turno a las 48 horas.</p>
+</div>
+<div role="group" aria-label="Filtrar por prioridad" style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" aria-pressed="true" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #1C211F;background:#1C211F;color:#FFFFFF;font-size:13px;font-weight:600">Todos · 10</button>
+<button type="button" aria-pressed="false" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #B9AE9B;background:#FFFFFF;color:#1C211F;font-size:13px">Alta · 3</button>
+<button type="button" aria-pressed="false" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #B9AE9B;background:#FFFFFF;color:#1C211F;font-size:13px">Media · 5</button>
+<button type="button" aria-pressed="false" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #B9AE9B;background:#FFFFFF;color:#1C211F;font-size:13px">Baja · 2</button>
+</div>
+</header>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section aria-label="Casos" style="flex:3 1 520px;min-width:0;background:#FBF8F2;border:1px solid #E2D9CA;border-radius:14px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:560px">
+<thead><tr><th>Prioridad</th><th>Usuario</th><th>Regla</th><th>Detalle</th><th>Abierto</th><th>Estado</th></tr></thead>
+<tbody>
+<tr style="background:#E1EDE7">
+<td><span style="font-size:12px;font-weight:600;color:#A3261B;background:#F8E3E0;border-radius:999px;padding:3px 8px">Alta</span></td>
+<td style="font-weight:600">U-1042</td><td>Dolor</td><td>Hombro derecho 7/10 en 2 sesiones</td><td style="color:#4E5551;white-space:nowrap">Hace 3 h</td><td style="white-space:nowrap">En revisión</td>
+</tr>
+<tr>
+<td><span style="font-size:12px;font-weight:600;color:#A3261B;background:#F8E3E0;border-radius:999px;padding:3px 8px">Alta</span></td>
+<td style="font-weight:600">U-0981</td><td>PAR-Q</td><td>Respondió «sí»: presión alta</td><td style="color:#4E5551;white-space:nowrap">Hace 5 h</td><td>Abierto</td>
+</tr>
+<tr>
+<td><span style="font-size:12px;font-weight:600;color:#7A4E1C;background:#F6E9D3;border-radius:999px;padding:3px 8px">Media</span></td>
+<td style="font-weight:600">U-1107</td><td>Meta</td><td>Pide +8 kg de músculo en 6 meses</td><td style="color:#4E5551">Ayer</td><td>Abierto</td>
+</tr>
+<tr>
+<td><span style="font-size:12px;font-weight:600;color:#7A4E1C;background:#F6E9D3;border-radius:999px;padding:3px 8px">Media</span></td>
+<td style="font-weight:600">U-0874</td><td>Rendimiento</td><td>Sentadilla −18% en 2 semanas</td><td style="color:#4E5551">Ayer</td><td>Abierto</td>
+</tr>
+<tr>
+<td><span style="font-size:12px;font-weight:600;color:#3A403D;background:#ECE5D8;border-radius:999px;padding:3px 8px">Baja</span></td>
+<td style="font-weight:600">U-1020</td><td>Consulta</td><td>Pide revisar su plan</td><td style="color:#4E5551;white-space:nowrap">Hace 2 días</td><td>Abierto</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section aria-label="Detalle del caso U-1042" style="flex:2 1 340px;min-width:0;background:#FBF8F2;border:1px solid #E2D9CA;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div>
+<h2 style="margin:0;font-family:Inter,sans-serif;font-size:20px;font-weight:700">U-1042 · dolor de hombro</h2>
+<p style="margin:4px 0 0;font-size:13.5px;color:#4E5551">Hombre, 24 años · principiante · semana 3</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<span style="font-size:12px;color:#1F4D43;background:#E1EDE7;border-radius:999px;padding:3px 8px">Salud: autorizado</span>
+<span style="font-size:12px;color:#1F4D43;background:#E1EDE7;border-radius:999px;padding:3px 8px">Evaluación: autorizado</span>
+<span style="font-size:12px;color:#1F4D43;background:#E1EDE7;border-radius:999px;padding:3px 8px">Supervisión: autorizado</span>
+<span style="font-size:12px;color:#3A403D;background:#ECE5D8;border-radius:999px;padding:3px 8px">Fotos: no autorizado</span>
+</div>
+<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px">
+<dt style="color:#4E5551">Dolor reportado</dt><dd style="margin:0">6, 7 y 7 en las últimas 3 sesiones</dd>
+<dt style="color:#4E5551">Volumen de hombro</dt><dd style="margin:0">14 series por semana</dd>
+<dt style="color:#4E5551">Ejercicio asociado</dt><dd style="margin:0">Press militar</dd>
+</dl>
+<fieldset style="margin:0;border:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<legend style="font-size:15px;font-weight:600;padding:0;margin-bottom:8px">Límites clínicos</legend>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4E5551">Hombro: series por semana<input type="number" value="8" style="height:44px;box-sizing:border-box;border:1px solid #B9AE9B;border-radius:10px;padding:0 12px;font-size:14px;color:#1C211F"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4E5551">Esfuerzo máximo (de 10)<input type="number" value="7" style="height:44px;box-sizing:border-box;border:1px solid #B9AE9B;border-radius:10px;padding:0 12px;font-size:14px;color:#1C211F"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4E5551">Ejercicios excluidos<input type="text" value="Press militar" style="height:44px;box-sizing:border-box;border:1px solid #B9AE9B;border-radius:10px;padding:0 12px;font-size:14px;color:#1C211F"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4E5551">Próxima revisión<input type="date" value="2026-12-12" style="height:44px;box-sizing:border-box;border:1px solid #B9AE9B;border-radius:10px;padding:0 12px;font-size:14px;color:#1C211F"></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4E5551">Nota para el usuario<textarea rows="3" style="box-sizing:border-box;border:1px solid #B9AE9B;border-radius:10px;padding:10px 12px;font-size:14px;color:#1C211F;resize:vertical">Conviene bajar la carga sobre el hombro unas semanas. Ajusté tu plan y lo revisamos en 14 días.</textarea></label>
+</fieldset>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" style="flex:1 1 160px;height:44px;border-radius:10px;border:0;background:#1C211F;color:#FFFFFF;font-weight:600">Guardar y notificar</button>
+<button type="button" style="flex:1 1 140px;height:44px;border-radius:10px;border:1px solid #B9AE9B;background:#FFFFFF;color:#1C211F;font-weight:600">Derivar a médico</button>
+</div>
+<p style="margin:0;font-size:12.5px;color:#4E5551">Cada cambio queda registrado con tu nombre, la hora y el motivo.</p>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

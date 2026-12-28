@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hércules: lista de espera</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/bundle.css">
+<script src="../../components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EFE6}
+a{color:#2E6B5E}a:hover{color:#1F4D43}
+select,input{font:inherit}
+</style>
+</helmet>
+<div style="background:#F4EFE6;color:#1C211F;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+
+<header style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<a href="#inicio" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#1C211F">
+<img src="../../branding/logo/hercules-pesa.svg" alt="" width="40" height="40" style="display:block">
+<span style="font-weight:800;font-size:24px;letter-spacing:-0.02em">hércules</span>
+</a>
+<nav aria-label="Secciones" style="margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:500">
+<a href="#como-funciona" style="color:#1C211F;text-decoration:none;min-height:44px;display:flex;align-items:center">Cómo funciona</a>
+<a href="#privacidad" style="color:#1C211F;text-decoration:none;min-height:44px;display:flex;align-items:center">Privacidad</a>
+<a href="#preguntas" style="color:#1C211F;text-decoration:none;min-height:44px;display:flex;align-items:center">Preguntas</a>
+</nav>
+<x-import component-from-global-scope="Hercules.Button" variant="primary" href="#lista">Únete a la lista</x-import>
+</header>
+
+<main id="inicio">
+<section style="max-width:1200px;margin:0 auto;padding:40px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<x-import component-from-global-scope="Hercules.Badge" tone="success">Acceso anticipado · piloto en agosto de 2027</x-import>
+<h1 style="margin:0;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-0.03em;max-width:620px">Llega a tu prueba física sabiendo que apruebas.</h1>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#4E5551;max-width:560px">Hércules evalúa tu técnica con la cámara del teléfono, cuenta tus repeticiones válidas y ajusta tu plan con un profesional de salud. Para postulantes a Carabineros, PDI y Fuerzas Armadas, y para quien quiere ganar fuerza en serio.</p>
+
+<section id="lista" aria-label="Lista de espera" style="background:#FBF8F2;border:1px solid #E2D9CA;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;max-width:560px">
+<sc-if value="{{showForm}}" hint-placeholder-val="{{true}}">
+<h2 style="margin:0;font-size:20px;font-weight:700">Únete a la lista de espera</h2>
+<x-import component-from-global-scope="Hercules.TextField" label="Correo" type="email" placeholder="tu@correo.cl" auto-complete="email" value="{{email}}" on-change="{{onEmail}}" error="{{emailError}}"></x-import>
+<div role="group" aria-labelledby="prepara-label" style="display:flex;flex-direction:column;gap:8px">
+<span id="prepara-label" style="font-size:13px;font-weight:500;color:#4E5551">Me preparo para</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{programs}}" as="p" hint-placeholder-count="4">
+<x-import component-from-global-scope="Hercules.Chip" selected="{{p.selected}}" on-click="{{p.pick}}">{{p.label}}</x-import>
+</sc-for>
+</div>
+<sc-if value="{{hasProgramError}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size:12.5px;color:#A3261B">Elige para qué te preparas.</span></sc-if>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#4E5551;cursor:pointer">
+<input type="checkbox" checked="{{consent}}" onChange="{{onConsent}}" style="width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#2E6B5E">
+<span>Acepto recibir correos de Hércules sobre el lanzamiento y la <a href="#privacidad">política de privacidad</a>. Puedo darme de baja cuando quiera.</span>
+</label>
+<sc-if value="{{hasConsentError}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size:12.5px;color:#A3261B;margin-top:-8px">Necesitamos tu aceptación para escribirte.</span></sc-if>
+<x-import component-from-global-scope="Hercules.Button" variant="primary" size="lg" full-width="{{yes}}" on-click="{{submit}}">Unirme a la lista de espera</x-import>
+<p style="margin:0;font-size:12.5px;color:#4E5551">Sin spam: un correo cada dos semanas con avances. Solo guardamos tu correo y tu objetivo.</p>
+</sc-if>
+<sc-if value="{{submitted}}" hint-placeholder-val="{{false}}">
+<x-import component-from-global-scope="Hercules.Notice" tone="clinical" title="¡Estás en la lista!">Te escribiremos a {{email}} cuando abra el piloto. Mientras, síguenos para ver cómo avanza Hércules.</x-import>
+<x-import component-from-global-scope="Hercules.Button" variant="ghost" on-click="{{reset}}">Inscribir otro correo</x-import>
+</sc-if>
+</section>
+</div>
+
+<div aria-hidden="true" style="flex:0 1 320px;min-width:260px;display:flex;justify-content:center">
+<div style="width:300px;height:600px;border-radius:44px;background:#1C211F;padding:12px;box-sizing:border-box">
+<div style="width:100%;height:100%;border-radius:34px;background:#141816;position:relative;overflow:hidden">
+<svg width="276" height="576" viewBox="0 0 276 576" style="position:absolute;left:0;top:0">
+<line x1="20" y1="420" x2="256" y2="420" stroke="#2C3330" stroke-width="2"></line>
+<g stroke="#8FD3BE" stroke-width="4" stroke-linecap="round">
+<line x1="40" y1="408" x2="92" y2="394"></line><line x1="92" y1="394" x2="142" y2="380"></line><line x1="142" y1="380" x2="202" y2="362"></line><line x1="202" y1="362" x2="208" y2="394"></line><line x1="208" y1="394" x2="205" y2="418"></line>
+</g>
+<circle cx="226" cy="346" r="12" fill="none" stroke="#8FD3BE" stroke-width="3"></circle>
+<g fill="#F4EFE6"><circle cx="40" cy="408" r="4"></circle><circle cx="92" cy="394" r="4"></circle><circle cx="142" cy="380" r="4"></circle><circle cx="202" cy="362" r="4"></circle><circle cx="208" cy="394" r="4"></circle><circle cx="205" cy="418" r="4"></circle></g>
+</svg>
+<div style="position:absolute;left:22px;top:60px;color:#F4EFE6">
+<div style="font-size:64px;font-weight:800;line-height:1;letter-spacing:-0.03em">8</div>
+<div style="font-size:13px;color:#C9CFCB;margin-top:4px">de 12 repeticiones válidas</div>
+</div>
+<div style="position:absolute;left:16px;right:16px;bottom:28px;background:#F4EFE6;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;color:#1C211F;text-align:center">Buen rango: el codo llega a 92°</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Pruebas" style="border-top:1px solid #E2D9CA;border-bottom:1px solid #E2D9CA;background:#FBF8F2">
+<div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-size:15px;font-weight:600;color:#1C211F">
+<span style="font-weight:500;color:#4E5551">Prepárate para:</span>
+<span>Prueba de admisión de Carabineros</span>
+<span>Prueba de admisión de la PDI</span>
+<span>Pruebas de Fuerzas Armadas</span>
+<span>Fuerza y masa muscular</span>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:80px 24px 40px">
+<h2 style="margin:0 0 32px;font-size:36px;font-weight:800;letter-spacing:-0.02em;max-width:640px">Fuerza con respaldo: tres cosas que ninguna app de rutinas te da.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px">
+<article style="background:#FBF8F2;border:1px solid #E2D9CA;border-radius:16px;padding:24px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><circle cx="12" cy="12.5" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+<h3 style="margin:14px 0 6px;font-size:20px;font-weight:700">Mide</h3>
+<p style="margin:0;font-size:15.5px;line-height:1.55;color:#4E5551">La cámara cuenta solo las repeticiones válidas y te corrige la técnica en tiempo real.</p>
+</article>
+<article style="background:#FBF8F2;border:1px solid #E2D9CA;border-radius:16px;padding:24px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-4 3 3 5-6"></path></svg>
+<h3 style="margin:14px 0 6px;font-size:20px;font-weight:700">Adapta</h3>
+<p style="margin:0;font-size:15.5px;line-height:1.55;color:#4E5551">Tu plan cambia según tu avance, tu esfuerzo y el dolor que reportas, semana a semana.</p>
+</article>
+<article style="background:#FBF8F2;border:1px solid #E2D9CA;border-radius:16px;padding:24px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+<h3 style="margin:14px 0 6px;font-size:20px;font-weight:700">Respalda</h3>
+<p style="margin:0;font-size:15.5px;line-height:1.55;color:#4E5551">Un profesional de salud revisa tu caso cuando algo se sale de lo normal y ajusta tus límites.</p>
+</article>
+</div>
+</section>
+
+<section id="como-funciona" style="max-width:1200px;margin:0 auto;padding:40px 24px 80px">
+<h2 style="margin:0 0 32px;font-size:36px;font-weight:800;letter-spacing:-0.02em">Cómo funciona</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:20px">
+<li style="border-top:3px solid #1C211F;padding-top:16px"><div style="font-size:14px;font-weight:700;color:#2E6B5E">Paso 1</div><h3 style="margin:6px 0;font-size:19px;font-weight:700">Elige tu prueba</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">Carabineros, PDI, Fuerzas Armadas o tu propia meta de fuerza.</p></li>
+<li style="border-top:3px solid #1C211F;padding-top:16px"><div style="font-size:14px;font-weight:700;color:#2E6B5E">Paso 2</div><h3 style="margin:6px 0;font-size:19px;font-weight:700">Evalúate con la cámara</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">Haz la prueba frente al teléfono y conoce tu punto de partida.</p></li>
+<li style="border-top:3px solid #1C211F;padding-top:16px"><div style="font-size:14px;font-weight:700;color:#2E6B5E">Paso 3</div><h3 style="margin:6px 0;font-size:19px;font-weight:700">Entrena con tu plan</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">Sesiones de 45 a 60 minutos que suben de nivel contigo.</p></li>
+<li style="border-top:3px solid #2E6B5E;padding-top:16px"><div style="font-size:14px;font-weight:700;color:#2E6B5E">Paso 4</div><h3 style="margin:6px 0;font-size:19px;font-weight:700">Con respaldo profesional</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">Si algo duele o no avanza, un profesional revisa tu caso.</p></li>
+</ol>
+</section>
+
+<section id="privacidad" style="background:#1C211F;color:#F4EFE6">
+<div style="max-width:1200px;margin:0 auto;padding:80px 24px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 16px;font-size:40px;font-weight:800;letter-spacing:-0.02em;line-height:1.1">Tus fotos nunca salen de tu teléfono.</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#C9CFCB;max-width:520px">Diseñamos Hércules para cumplir la Ley 21.719 de protección de datos personales desde el primer día.</p>
+</div>
+<ul style="flex:1 1 420px;min-width:0;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;font-size:16px;line-height:1.5">
+<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:#8FD3BE;margin-top:8px"></span><span><strong style="color:#FFFFFF">Análisis en el dispositivo.</strong> La cámara mide en tu teléfono; al servidor solo llegan números.</span></li>
+<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:#8FD3BE;margin-top:8px"></span><span><strong style="color:#FFFFFF">Un permiso para cada cosa.</strong> Decides qué compartir y lo puedes revocar con un toque.</span></li>
+<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:#8FD3BE;margin-top:8px"></span><span><strong style="color:#FFFFFF">Tus datos son tuyos.</strong> Descárgalos o bórralos cuando quieras.</span></li>
+</ul>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:80px 24px 40px;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 12px;font-size:36px;font-weight:800;letter-spacing:-0.02em">Sin promesas milagrosas.</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4E5551;max-width:520px">Ganar músculo toma meses. Te mostramos un rango realista para tu edad, sexo y experiencia, y un profesional valida tu meta antes de empezar.</p>
+</div>
+<div style="flex:1 1 420px;min-width:0;background:#FBF8F2;border:1px solid #E2D9CA;border-radius:16px;padding:24px">
+<div style="font-size:13px;color:#4E5551">Ejemplo de meta validada</div>
+<div style="font-size:34px;font-weight:800;letter-spacing:-0.02em;margin-top:4px">+3,5 a +4,5 kg</div>
+<div style="font-size:15px;color:#4E5551">de masa muscular en 12 meses · principiante, con plan y alimentación adecuada</div>
+</div>
+</section>
+
+<section id="preguntas" style="max-width:1200px;margin:0 auto;padding:40px 24px 80px">
+<h2 style="margin:0 0 24px;font-size:36px;font-weight:800;letter-spacing:-0.02em">Preguntas frecuentes</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:16px">
+<div style="border:1px solid #E2D9CA;border-radius:12px;padding:20px;background:#FBF8F2"><h3 style="margin:0 0 6px;font-size:17px;font-weight:700">¿Cuándo estará disponible?</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">El piloto abre en agosto de 2027 para quienes estén en la lista de espera.</p></div>
+<div style="border:1px solid #E2D9CA;border-radius:12px;padding:20px;background:#FBF8F2"><h3 style="margin:0 0 6px;font-size:17px;font-weight:700">¿Cuánto costará?</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">El piloto es gratuito. El precio final: [PRECIO POR DEFINIR].</p></div>
+<div style="border:1px solid #E2D9CA;border-radius:12px;padding:20px;background:#FBF8F2"><h3 style="margin:0 0 6px;font-size:17px;font-weight:700">¿Es una app oficial de Carabineros o la PDI?</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">No. Hércules es independiente y te prepara para las pruebas físicas que publican las instituciones.</p></div>
+<div style="border:1px solid #E2D9CA;border-radius:12px;padding:20px;background:#FBF8F2"><h3 style="margin:0 0 6px;font-size:17px;font-weight:700">¿Funciona en mi teléfono?</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#4E5551">Está pensada para Android de gama media y para iPhone, con cámara frontal o trasera.</p></div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:0 24px 80px">
+<div style="background:#2E6B5E;color:#F4EFE6;border-radius:20px;padding:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<h2 style="flex:1 1 420px;margin:0;font-size:32px;font-weight:800;letter-spacing:-0.02em">Tu próxima prueba empieza hoy.</h2>
+<a href="#lista" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:#F4EFE6;color:#1C211F;font-weight:700;font-size:16px;text-decoration:none">Unirme a la lista de espera</a>
+</div>
+</section>
+</main>
+
+<footer style="border-top:1px solid #E2D9CA">
+<div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:#4E5551">
+<span>© 2026 Hércules</span>
+<a href="#privacidad">Privacidad</a>
+<span>Contacto: [CORREO DE CONTACTO]</span>
+<span style="margin-left:auto">Hércules no es un servicio médico ni de urgencias.</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { email: '', program: '', consent: false, submitted: false, tried: false };
+  }
+  renderVals() {
+    var s = this.state;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
+    var options = ['Carabineros', 'PDI', 'Fuerzas Armadas', 'Ganar músculo'];
+    return {
+      yes: true,
+      email: s.email,
+      consent: s.consent,
+      showForm: !s.submitted,
+      submitted: s.submitted,
+      emailError: s.tried && !emailOk ? 'Escribe un correo válido, por ejemplo tu@correo.cl' : undefined,
+      hasProgramError: s.tried && !s.program,
+      hasConsentError: s.tried && !s.consent,
+      programs: options.map((label) => ({ label: label, selected: s.program === label, pick: () => this.setState({ program: label }) })),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onConsent: (e) => this.setState({ consent: e.target.checked }),
+      submit: () => {
+        if (emailOk && s.program && s.consent) { this.setState({ submitted: true, tried: false }); }
+        else { this.setState({ tried: true }); }
+      },
+      reset: () => this.setState({ email: '', program: '', consent: false, submitted: false, tried: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
